@@ -1,0 +1,43 @@
+# On every commit: file hygiene, no commit to main and nothing of the family's data. On its message: the commit style. On every
+# push: not to main. A plain `pre-commit install` (scripts/setup.sh) installs the three kinds.
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1100"] # public/art/start-loop.webm is 1 MB
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        exclude: -OFL\.txt$
+      - id: no-commit-to-branch
+        args: ["--branch", "main"]
+  - repo: local
+    hooks:
+      - id: family-data
+        name: nothing of the family's data
+        entry: python3 scripts/check-family-data.py
+        language: system
+      - id: family-data-message
+        name: nothing of the family's data in the message
+        entry: python3 scripts/check-family-data.py --message
+        language: system
+        stages: [commit-msg]
+      - id: commit-message
+        name: commit message
+        entry: python3 scripts/check-commit-message.py
+        language: system
+        stages: [commit-msg]
+      - id: no-push-to-main
+        name: no push to main
+        entry: |-
+          bash -c 'test "${PRE_COMMIT_REMOTE_BRANCH:-}" != refs/heads/main || { echo "Pushing to main is blocked: push your branch and open a pull request."; exit 1; }'
+        language: system
+        always_run: true
+        pass_filenames: false
+        stages: [pre-push]

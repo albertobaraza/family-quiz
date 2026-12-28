@@ -1,0 +1,121 @@
+id,pregunta,correcta,falsa1,falsa2,falsa3,dificultad,decada,tema,no_despues_de
+G6001,"¿Qué cantante ganó Eurovisión para España en 1968 con «La, la, la»?",Massiel,Salomé,Karina,Rocío Dúrcal,fácil,60,música
+G6002,¿De qué ciudad inglesa eran los Beatles?,Liverpool,Mánchester,Londres,Birmingham,fácil,60,música
+G6003,¿Qué grupo español triunfó en medio mundo en 1966 con «Black Is Black»?,Los Bravos,Los Brincos,Los Sírex,Los Mustang,media,60,música
+G6004,¿Con qué canción ganó Salomé Eurovisión en 1969?,Vivo cantando,En un mundo nuevo,Eres tú,Gwendolyne,difícil,60,música
+G6005,¿Qué niña prodigio protagonizó «Un rayo de luz» y «Tómbola»?,Marisol,Rocío Dúrcal,Ana Belén,Karina,fácil,60,cine
+G6006,"¿Quién dirigió la película «El verdugo», de 1963?",Luis García Berlanga,Juan Antonio Bardem,Luis Buñuel,Carlos Saura,media,60,cine
+G6007,¿En qué desierto español se rodaron muchas películas del Oeste de Sergio Leone?,"Tabernas, en Almería","Los Monegros, en Aragón","Las Bardenas Reales, en Navarra","Gorafe, en Granada",media,60,cine
+G6008,¿Qué actriz protagonizó «Mary Poppins»?,Julie Andrews,Audrey Hepburn,Doris Day,Debbie Reynolds,fácil,60,cine
+G6009,¿Qué serie de televisión creó Chicho Ibáñez Serrador en los años sesenta?,Historias para no dormir,Crónicas de un pueblo,Curro Jiménez,Los camioneros,media,60,televisión
+G6010,¿Qué familia de dibujos mandaba a los niños a la cama en televisión?,La familia Telerín,La familia Monster,La familia Trapp,La familia Ulises,fácil,60,televisión
+G6011,¿Qué equipo español ganó la Copa de Europa de 1966?,Real Madrid,Barcelona,Atlético de Madrid,Valencia,fácil,60,deportes
+G6012,¿A qué selección ganó España en la final de la Eurocopa de 1964?,Unión Soviética,Italia,Hungría,Dinamarca,media,60,deportes
+G6013,¿Quién marcó el gol decisivo de España en la final de la Eurocopa de 1964?,Marcelino,Amancio,Luis Suárez,Pereda,difícil,60,deportes
+G6014,¿Qué tenista español ganó Wimbledon en 1966?,Manolo Santana,Andrés Gimeno,Manuel Orantes,Juan Gisbert,media,60,deportes
+G6015,¿En qué año pisó el hombre la Luna por primera vez?,1969,1965,1967,1971,fácil,60,historia
+G6016,¿En qué ciudad se empezó a levantar un famoso muro en 1961?,Berlín,Varsovia,Praga,Viena,fácil,60,historia,G8018
+G6017,¿En qué ciudad asesinaron al presidente Kennedy en 1963?,Dallas,Houston,Washington,Memphis,media,60,historia
+G6018,¿En qué localidad de Almería cayeron por accidente bombas nucleares en 1966?,Palomares,Mojácar,Garrucha,Carboneras,difícil,60,historia
+G6019,¿Qué coche se convirtió en el símbolo de la España de los sesenta?,Seat 600,Seat 127,Seat 1430,Seat 850,fácil,60,vida cotidiana
+G6020,¿Qué famoso consultorio de la radio respondía a las cartas de las oyentes?,El de Elena Francis,El de Ama Rosa,El de Simplemente María,El de Matilde y Perico,difícil,60,vida cotidiana
+G7001,¿Con qué canción quedó segundo Mocedades en Eurovisión en 1973?,Eres tú,Amor de hombre,Tómame o déjame,La otra España,fácil,70,música
+G7002,¿Con qué canción ganó ABBA Eurovisión en 1974?,Waterloo,Mamma Mia,Dancing Queen,Fernando,fácil,70,música
+G7003,¿Qué cantautor publicó «Mediterráneo» en 1971?,Joan Manuel Serrat,Lluís Llach,Víctor Manuel,Paco Ibáñez,fácil,70,música
+G7004,¿Qué canción del grupo Jarcha se convirtió en un himno de la Transición?,Libertad sin ira,Al vent,L'estaca,"Habla, pueblo, habla",difícil,70,música
+G7005,¿Qué musical de 1978 protagonizaron John Travolta y Olivia Newton-John?,Grease,Fiebre del sábado noche,Hair,Flashdance,fácil,70,cine
+G7006,¿Quién dirigió «Cría cuervos»?,Carlos Saura,Víctor Erice,Luis García Berlanga,Pilar Miró,difícil,70,cine
+G7007,"¿Quién dirigió «Tiburón», de 1975?",Steven Spielberg,George Lucas,Francis Ford Coppola,Ridley Scott,media,70,cine
+G7008,¿Quién interpretó a Vito Corleone en la primera película de «El padrino»?,Marlon Brando,Al Pacino,Robert De Niro,James Caan,media,70,cine
+G7009,¿Qué concurso de Chicho Ibáñez Serrador se estrenó en 1972?,"Un, dos, tres... responda otra vez",Cesta y puntos,El precio justo,Si lo sé no vengo,fácil,70,televisión
+G7010,¿Qué payasos preguntaban «¿Cómo están ustedes?»?,"Gaby, Fofó y Miliki",Los Chiripitifláuticos,Los hermanos Tonetti,Pompoff y Thedy,fácil,70,televisión
+G7011,¿Qué actor interpretaba a Curro Jiménez?,Sancho Gracia,Álvaro de Luna,Pepe Sancho,Paco Rabal,media,70,televisión
+G7012,¿Cómo se llamaba el perro del abuelo de Heidi?,Niebla,Pichí,Copo de Nieve,Rayo,media,70,televisión
+G7013,"¿Qué gimnasta logró el primer diez olímpico, en Montreal 1976?",Nadia Comaneci,Olga Korbut,Nellie Kim,Vera Caslavska,media,70,deportes
+G7014,¿Qué ciclista español ganó el Tour de Francia de 1973?,Luis Ocaña,José Manuel Fuente,Federico Bahamontes,Pedro Delgado,media,70,deportes
+G7015,¿Qué estrella holandesa fichó por el Barcelona en 1973?,Johan Cruyff,Ruud Krol,Rob Rensenbrink,Ruud Gullit,fácil,70,deportes
+G7016,¿En qué prueba de esquí ganó el oro olímpico Paquito Fernández Ochoa en 1972?,Eslalon,Descenso,Eslalon gigante,Supergigante,difícil,70,deportes
+G7017,¿En qué año votaron los españoles la Constitución en referéndum?,1978,1975,1977,1981,fácil,70,historia
+G7018,¿Quién ganó las elecciones generales de 1977?,Adolfo Suárez,Felipe González,Manuel Fraga,Santiago Carrillo,media,70,historia
+G7019,¿Qué país vivió la Revolución de los Claveles en 1974?,Portugal,Grecia,Italia,Chile,media,70,historia
+G7020,¿Qué modelo lanzó Seat en 1972 y acabó siendo un superventas?,Seat 127,Seat Ibiza,Seat Ritmo,Seat Málaga,difícil,70,vida cotidiana
+G8001,¿Qué grupo cantaba «Hijo de la luna»?,Mecano,Olé Olé,Presuntos Implicados,Duncan Dhu,fácil,80,música
+G8002,"¿Qué grupo cantaba «Devuélveme a mi chica», la de los polvos pica-pica?",Hombres G,Los Ronaldos,Nacha Pop,Los Secretos,fácil,80,música
+G8003,¿Qué grupo cantaba «Chica de ayer»?,Nacha Pop,Los Secretos,Radio Futura,Gabinete Caligari,media,80,música
+G8004,¿Quién publicó el disco «Thriller» en 1982?,Michael Jackson,Prince,Lionel Richie,Stevie Wonder,fácil,80,música
+G8005,¿Qué grupo publicó «Bailando» en 1982?,Alaska y los Pegamoides,Alaska y Dinarama,Kaka de Luxe,Parálisis Permanente,difícil,80,música
+G8006,¿Qué película española ganó el Óscar en 1983?,Volver a empezar,Los santos inocentes,Belle Époque,El nido,difícil,80,cine
+G8007,¿Adónde quería llamar por teléfono E.T.?,A su casa,A la NASA,A la policía,A su nave,fácil,80,cine
+G8008,¿Quién dirigió «Mujeres al borde de un ataque de nervios»?,Pedro Almodóvar,Fernando Trueba,Fernando Colomo,José Luis Garci,fácil,80,cine
+G8009,¿Cómo se llamaba el barco de Chanquete en «Verano azul»?,La Dorada,La Perla,La Gaviota,La Sirena,media,80,televisión
+G8010,¿En qué pueblo de Málaga se rodó «Verano azul»?,Nerja,Torremolinos,Marbella,Estepona,fácil,80,televisión
+G8011,¿Qué cantante presentaba «La bola de cristal»?,Alaska,Ana Torroja,Marta Sánchez,Luz Casal,media,80,televisión
+G8012,¿A qué selección ganó España por doce a uno en 1983?,Malta,Chipre,Albania,Luxemburgo,fácil,80,deportes
+G8013,¿Cómo se llamaba la mascota del Mundial de España 82?,Naranjito,Cobi,Curro,Pique,fácil,80,deportes
+G8014,¿Quién marcó cuatro goles a Dinamarca en el Mundial de 1986?,Emilio Butragueño,Míchel,Julio Salinas,Hugo Sánchez,media,80,deportes
+G8015,¿Qué ciclista español ganó el Tour de Francia de 1988?,Pedro Delgado,Miguel Induráin,Ángel Arroyo,Marino Lejarreta,media,80,deportes
+G8016,¿Quién entró armado en el Congreso el 23 de febrero de 1981?,Antonio Tejero,Jaime Milans del Bosch,Alfonso Armada,Manuel Gutiérrez Mellado,fácil,80,historia
+G8017,¿En qué año entró España en la Comunidad Económica Europea?,1986,1982,1989,1992,media,80,historia
+G8018,¿En qué año cayó el Muro de Berlín?,1989,1985,1987,1991,media,80,historia
+G8019,"¿Qué juego de azar volvió a España en 1985, tras más de un siglo sin sorteos?",La Lotería Primitiva,La Quiniela,La Bonoloto,El cupón de la ONCE,difícil,80,vida cotidiana
+G8020,¿Qué alcalde de Madrid se asocia a los años de la movida?,Enrique Tierno Galván,Juan Barranco,Agustín Rodríguez Sahagún,José María Álvarez del Manzano,difícil,80,vida cotidiana
+G9001,¿Qué dúo sevillano hizo bailar «Macarena» a todo el mundo?,Los del Río,Los Chunguitos,Los Amaya,Los Morancos,fácil,90,música
+G9002,¿Qué grupo cantaba «Wannabe»?,Spice Girls,All Saints,Destiny's Child,Backstreet Boys,fácil,90,música
+G9003,¿Quién cantaba «Corazón partío»?,Alejandro Sanz,Antonio Orozco,Sergio Dalma,Enrique Iglesias,fácil,90,música
+G9004,¿Qué grupo español triunfó con «Devil Came to Me»?,Dover,Amaral,Los Planetas,Jarabe de Palo,media,90,música
+G9005,¿Qué canción llevó Sergio Dalma a Eurovisión en 1991?,Bailar pegados,Esa chica es mía,Galilea,Solo para ti,difícil,90,música
+G9006,¿Qué película de Fernando Trueba ganó el Óscar en 1994?,Belle Époque,El año de las luces,La niña de tus ojos,Two Much,difícil,90,cine
+G9007,"¿Quién dirigió «Tesis», de 1996?",Alejandro Amenábar,Álex de la Iglesia,Julio Medem,Santiago Segura,media,90,cine
+G9008,¿Qué actor protagonizó «Titanic» junto a Kate Winslet?,Leonardo DiCaprio,Brad Pitt,Matt Damon,Johnny Depp,fácil,90,cine
+G9009,¿Quién era Nacho Martín en «Médico de familia»?,Emilio Aragón,Imanol Arias,José Coronado,Carlos Larrañaga,fácil,90,televisión
+G9010,¿Qué actriz era la farmacéutica Lourdes Cano en «Farmacia de guardia»?,Concha Cuetos,Lydia Bosch,Ana Obregón,Concha Velasco,difícil,90,televisión
+G9011,¿De qué ciudad venía Will antes de ser «El príncipe de Bel-Air»?,Filadelfia,Nueva York,Chicago,Detroit,media,90,televisión
+G9012,¿Qué animal perseguía a los concursantes en el «Grand Prix del verano»?,Una vaquilla,Un burro,Un avestruz,Un cerdo,fácil,90,televisión
+G9013,"¿Quién diseñó a Cobi, la mascota de Barcelona 92?",Javier Mariscal,Antoni Tàpies,Miquel Barceló,Eduardo Chillida,difícil,90,deportes
+G9014,¿Cuántos Tours de Francia seguidos ganó Miguel Induráin?,Cinco,Cuatro,Tres,Seis,fácil,90,deportes
+G9015,¿Quién marcó el gol que dio al Barcelona la Copa de Europa de 1992?,Ronald Koeman,Hristo Stoichkov,Michael Laudrup,José Mari Bakero,media,90,deportes
+G9016,¿Quién ganó el oro en los 1.500 metros de Barcelona 92?,Fermín Cacho,José Luis González,Abel Antón,Martín Fiz,media,90,deportes
+G9017,¿Qué ciudad española acogió la Exposición Universal de 1992?,Sevilla,Barcelona,Madrid,Zaragoza,fácil,90,historia
+G9018,¿Cómo se llamaba la famosa oveja clonada que nació en 1996?,Dolly,Molly,Daisy,Betty,media,90,historia
+G9019,¿Qué mascota virtual japonesa había que alimentar a todas horas?,Tamagotchi,Furby,Game Boy,Pikachu,fácil,90,vida cotidiana
+G9020,¿En qué año empezó a circular el primer AVE en España?,1992,1988,1995,1998,media,90,vida cotidiana
+G200001,¿Quién ganó la primera edición de «Operación Triunfo»?,Rosa López,David Bisbal,David Bustamante,Chenoa,fácil,2000,música,G200005
+G200002,¿Qué grupo cantaba el «Aserejé»?,Las Ketchup,Las Niñas,Papá Levante,Azúcar Moreno,fácil,2000,música
+G200003,¿Qué grupo cantaba «Rosas»?,La Oreja de Van Gogh,Amaral,El Sueño de Morfeo,Ella Baila Sola,fácil,2000,música
+G200004,¿Qué grupo cantaba «Sin ti no soy nada»?,Amaral,Jarabe de Palo,Presuntos Implicados,El Canto del Loco,media,2000,música
+G200005,¿Qué canción llevó Rosa a Eurovisión en 2002?,Europe's Living a Celebration,Dime,Para llenarme de ti,Bloody Mary,difícil,2000,música
+G200006,¿Con qué película ganó Penélope Cruz el Óscar a la mejor actriz de reparto?,Vicky Cristina Barcelona,Volver,Los abrazos rotos,Todo sobre mi madre,media,2000,cine
+G200007,¿Con qué película ganó Javier Bardem el Óscar al mejor actor de reparto?,No es país para viejos,Mar adentro,Antes que anochezca,Los lunes al sol,media,2000,cine
+G200008,¿A quién interpretaba Javier Bardem en «Mar adentro»?,Ramón Sampedro,Reinaldo Arenas,José Luis Sampedro,Pablo Escobar,difícil,2000,cine
+G200009,¿Qué clase de pez era Nemo?,Pez payaso,Pez globo,Pez cirujano,Pez ángel,fácil,2000,cine
+G200010,¿En qué dirección vivían los vecinos de «Aquí no hay quien viva»?,"Desengaño, 21","Mirador de Montepinar, 7","Rue del Percebe, 13","Plaza de los Frutos, 4",media,2000,televisión
+G200011,¿Cómo se apellida la familia de «Cuéntame cómo pasó»?,Alcántara,Serrano,Martín,Recio,fácil,2000,televisión
+G200012,¿Cómo acabó la serie «Los Serrano»?,Todo había sido un sueño,Les tocaba la lotería,Emigraban a Argentina,Vendían la taberna,fácil,2000,televisión
+G200013,¿Quién marcó el gol de España en la final de la Eurocopa de 2008?,Fernando Torres,David Villa,Andrés Iniesta,Xavi Hernández,fácil,2000,deportes
+G200014,¿Qué piloto español ganó el Mundial de Fórmula 1 en 2005 y 2006?,Fernando Alonso,Pedro de la Rosa,Carlos Sainz,Marc Gené,fácil,2000,deportes
+G200015,¿A quién ganó Rafa Nadal en la final de Wimbledon de 2008?,Roger Federer,Novak Djokovic,Andy Murray,Andy Roddick,media,2000,deportes
+G200016,¿A qué selección ganó España en la final del Mundial de baloncesto de 2006?,Grecia,Argentina,Estados Unidos,Lituania,difícil,2000,deportes
+G200017,¿Cuántas pesetas valía un euro?,"166,386","156,386","176,836","165,836",media,2000,historia
+G200018,¿En qué año empezamos a pagar con billetes y monedas de euro?,2002,1999,2000,2004,fácil,2000,historia
+G200019,¿Qué red social española arrasó entre los adolescentes a finales de los 2000?,Tuenti,Fotolog,Hi5,Habbo,media,2000,vida cotidiana
+G200020,¿Qué ciudad española acogió la Exposición Internacional de 2008?,Zaragoza,Valencia,Bilbao,Málaga,difícil,2000,vida cotidiana
+G201001,¿Quién cantaba «Despacito» junto a Daddy Yankee?,Luis Fonsi,Enrique Iglesias,Maluma,J Balvin,fácil,2010,música
+G201002,¿De qué país era el cantante de «Gangnam Style»?,Corea del Sur,Japón,China,Tailandia,fácil,2010,música
+G201003,¿Qué disco publicó Rosalía en 2018?,El mal querer,Motomami,Los Ángeles,Lux,media,2010,música
+G201004,"¿Quién cantaba «Sofía», un éxito de 2016?",Álvaro Soler,Pablo Alborán,Morat,Melendi,difícil,2010,música
+G201005,¿Quién ganó «Operación Triunfo» en 2017?,Amaia,Aitana,Ana Guerra,Miriam,fácil,2010,música
+G201006,¿Qué comedia de Dani Rovira y Clara Lago arrasó en los cines en 2014?,Ocho apellidos vascos,Perdiendo el norte,Villaviciosa de al lado,Primos,fácil,2010,cine
+G201007,¿Cómo se llama el muñeco de nieve de «Frozen»?,Olaf,Sven,Kristoff,Hans,fácil,2010,cine
+G201008,"¿Quién dirigió «Campeones», de 2018?",Javier Fesser,Borja Cobeaga,Paco León,Daniel Sánchez Arévalo,difícil,2010,cine
+G201009,¿Qué fiesta mexicana es la protagonista de «Coco»?,El Día de Muertos,La Navidad,El Carnaval,Las Posadas,fácil,2010,cine
+G201010,¿Qué nombres en clave usaban los atracadores de «La casa de papel»?,Ciudades,Planetas,Colores,Animales,fácil,2010,televisión
+G201011,¿Qué alcazaba andaluza salió en la sexta temporada de «Juego de tronos»?,La de Almería,La de Málaga,La de Guadix,La de Antequera,difícil,2010,televisión
+G201012,¿Cómo viajaban al pasado en «El Ministerio del Tiempo»?,Por unas puertas,En un coche,Con un reloj,En un tren,media,2010,televisión
+G201013,¿Quién marcó el gol de España en la final del Mundial de 2010?,Andrés Iniesta,David Villa,Fernando Torres,Carles Puyol,fácil,2010,deportes
+G201014,¿En qué deporte ganó Carolina Marín el oro olímpico en 2016?,Bádminton,Tenis de mesa,Taekwondo,Esgrima,media,2010,deportes
+G201015,¿Cómo se llamaba el pulpo que acertaba los partidos del Mundial de 2010?,Paul,Otto,Hans,Fritz,media,2010,deportes
+G201016,¿A qué selección ganó España cuatro a cero en la final de la Eurocopa de 2012?,Italia,Alemania,Portugal,Holanda,media,2010,deportes
+G201017,¿En qué año fue proclamado rey Felipe VI?,2014,2012,2016,2018,media,2010,historia
+G201018,¿Qué catedral francesa ardió en 2019?,Notre Dame de París,La de Reims,La de Chartres,La de Estrasburgo,fácil,2010,historia
+G201019,¿Qué papa renunció en 2013?,Benedicto XVI,Juan Pablo II,Juan Pablo I,Pablo VI,difícil,2010,historia
+G201020,¿Qué juego de móvil sacó a la gente a la calle en 2016?,Pokémon Go,Candy Crush,Angry Birds,Clash Royale,fácil,2010,vida cotidiana

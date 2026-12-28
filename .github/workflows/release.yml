@@ -1,0 +1,39 @@
+name: Release
+
+# A version is released by merging the pull request that raises it: if package.json's has no GitHub release yet, this makes it, with
+# its entry of CHANGELOG.md as the notes. Main takes only what CI passed (scripts/protect-main.sh), so nothing is tested again.
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: GitHub release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Release the version if it has no release yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./scripts/release-metadata.sh check
+          tag="v$(./scripts/release-metadata.sh version)"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "$tag is already released."
+            exit 0
+          fi
+          ./scripts/release-metadata.sh notes > "${RUNNER_TEMP}/notes.md"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file "${RUNNER_TEMP}/notes.md"

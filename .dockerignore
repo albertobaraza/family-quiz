@@ -1,0 +1,14 @@
+node_modules/
+/data/
+.env
+.env.*
+.git/
+.vscode/
+.idea/
+.claude/
+.github/
+tests/
+TODO.md
+uncommitted/
+*.pem
+*.key
