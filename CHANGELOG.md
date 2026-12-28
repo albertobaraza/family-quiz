@@ -14,6 +14,10 @@
 - The reviewers' notes on the general questions are saved in `data/general-notes.json` and no longer in `content/general.csv`,
   so a note never reaches the repo.
 
+### Removed
+
+- The `abuelo` mark in `data/people.json`, which only kept one closing joke from the grandparents. A file that still has it works the same.
+
 ## [1.1.0] - 2026-12-24
 
 ### Added

@@ -9,7 +9,7 @@ Todos están en `data/`, que no va ni en git ni en la imagen de Docker. Reinicia
 | Archivo | Qué es |
 | --- | --- |
 | `family.csv` | Las preguntas. Las columnas opcionales se explican abajo, en «Preguntas con fotos, vídeos y canciones»; además están `comentario` (se dice y se muestra con la respuesta) y `no_despues_de` (preguntas que se delatan entre sí) |
-| `people.json` | A quién se puede elegir en los móviles; `abuelo` marca a los abuelos |
+| `people.json` | A quién se puede elegir en los móviles |
 | `family-photo.jpg` | No se muestra desde la 1.1.0: la frase de cierre mantiene el fondo del ganador |
 | `waiting-music.mp3` | Opcional: una canción que se repite en la pantalla de inicio y en la sala de espera de la tele (también `.m4a`, `.ogg`); se para y se reanuda con su botón en la tele o con B |
 | `pronunciation.json` | Opcional: cómo dice la voz en off las palabras de las preguntas de la familia, igual que `content/pronunciation.json` con las generales |
@@ -22,7 +22,7 @@ Todos están en `data/`, que no va ni en git ni en la imagen de Docker. Reinicia
 `data/people.json`:
 
 ```json
-[{ "nombre": "Lucía" }, { "nombre": "Bruno", "abuelo": true }]
+[{ "nombre": "Lucía" }, { "nombre": "Bruno" }]
 ```
 
 `data/family.csv`, con la foto en `data/media/nevada.jpg`:

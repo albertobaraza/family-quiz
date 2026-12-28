@@ -209,9 +209,9 @@ export class Juego {
     r.forEach((j, i) => { j.frase = this.frase(j, i < 3 ? 'podio' : i >= n - tercio ? 'final' : 'media', usadas); usadas.add(j.frase); });
   }
   frase(j, zona, usadas) {
-    const F = this.frases[this.S.bancoK], abuelos = this.personas.filter(p => p.abuelo).map(p => p.nombre);
+    const F = this.frases[this.S.bancoK];
     const persona = Object.entries(j.fallos).filter(([p]) => p !== j.nombre).sort((a, b) => b[1] - a[1])[0]?.[0];
-    const vale = f => !(f.includes('(persona)') && (!persona || !j.familia)) && !(/abuelos/.test(f) && (!j.familia || abuelos.includes(j.nombre)));
+    const vale = f => !(f.includes('(persona)') && (!persona || !j.familia)) && !(/abuelos/.test(f) && !j.familia);
     const c = this.mezclar(F[zona].filter(vale)).map(f => f.replace('(persona)', persona));
     return c.find(x => !usadas.has(x)) ?? c[0] ?? '';
   }

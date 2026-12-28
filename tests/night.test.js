@@ -103,7 +103,6 @@ try {
   bots[0].di({ t: 'orden', a: 'podioVisto' }); await espera(300); assert.ok(bots.every(b => b.v.yo.puesto === null), 'un móvil descubre el podio');
   pc.di({ t: 'orden', a: 'podioVisto' }); await hasta(() => bots.every(b => b.v.yo.puesto), 'puestos tras el podio');
   assert.ok(cuenta.every(c => c === KQ)); assert.ok(bots.every(b => b.v.yo.frase && !b.v.yo.frase.includes('(persona)')));
-  for (const b of bots.filter((_, i) => gente[i]?.abuelo)) assert.ok(!/abuelos/.test(b.v.yo.frase));
   ok(`${KQ} preguntas, ${KQ * 20} respuestas: ninguna perdida ni duplicada, y cada uno con su frase; un toque atrasado no se salta nada`);
 
   // ---- Millonario ----
