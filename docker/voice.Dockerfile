@@ -1,6 +1,6 @@
 # Makes the voice-over's audio files (./scripts/run.sh voice). The voice is in the image, so once it is built nothing the family
 # wrote leaves this machine. sherpa-onnx stays at 1.13.x: 2.x no longer carries the Spanish phonemes this voice needs.
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir sherpa-onnx==1.13.8 numpy
