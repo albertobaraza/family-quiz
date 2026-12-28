@@ -1,0 +1,664 @@
+@font-face { font-family: Limelight; src: url(fonts/limelight.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Bricolage; src: url(fonts/bricolage.woff2) format('woff2'); font-weight: 200 800; font-display: block; }
+:root {
+  --noche: #070d2b; --telon: #0f1a4a; --panel: #16235c; --linea: #33448f; --oro: #f2c14e; --oro-claro: #ffe3a0; --nieve: #f4f6ff; --tenue: #b3bee8;
+  --a: #c93345; --b: #2566d8; --c: #1c8453; --d: #a8620a; --bien: #35c27a; --mal: #ff6b78;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { font: 500 18px/1.35 Bricolage, system-ui, sans-serif; color: var(--nieve); background: radial-gradient(120% 80% at 50% -10%, #24388f 0%, var(--telon) 38%, var(--noche) 78%) fixed var(--noche); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; }
+button:disabled { cursor: default; opacity: .45; }
+:focus-visible { outline: 3px solid var(--oro-claro); outline-offset: 3px; }
+.titulo { font-family: Limelight, serif; font-weight: 400; color: var(--oro); line-height: 1.05; text-wrap: balance; }
+.oro { background: linear-gradient(#ffdf8c, var(--oro)); color: #2a1c00; font-weight: 750; border-radius: 14px; padding: .7em 1.4em; }
+.aviso { position: fixed; left: 50%; bottom: 6vh; transform: translateX(-50%); background: var(--nieve); color: var(--noche); padding: .7em 1.2em; border-radius: 12px; font-weight: 650; z-index: 50; max-width: 90vw; }
+.aviso:empty, [hidden] { display: none !important; }
+/* Los iconos (icons.js): toman el color y el tamaño del texto */
+.ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex: none; }
+
+/* ---------- PC / televisión ---------- */
+.pc { overflow: hidden; font-size: min(2.1vw, 3.7vh); }
+.pc #nieve { position: fixed; inset: 0; pointer-events: none; }
+.pc #app { position: relative; height: 100vh; padding: 3.2vh 4vw 8.5vh; display: grid; grid-template-rows: auto 1fr; }
+/* En la escalera, abajo no se guarda el alto entero de la tira de mandos, que se esconde sola: la pregunta queda centrada en la
+   pantalla y no subida (la tira, si aparece, pasa por encima del suelo del escenario) */
+.pc #app:has(.mill) { padding-bottom: 4.5vh; }
+.cinta { display: flex; justify-content: space-between; align-items: center; color: var(--tenue); font-size: .8em; min-height: 1.6em; }
+.cinta b { color: var(--oro); }
+.pc .cinta > span, .pc .cinta .comodines { text-shadow: 0 0 .3em #070d2b, 0 0 .8em #070d2b; }
+.escena { min-height: 0; display: grid; align-content: safe center; gap: 3vh; }
+.bombillas { display: flex; justify-content: center; gap: 1.1vw; }
+.bombillas i { width: .55em; height: .55em; border-radius: 50%; background: var(--oro-claro); box-shadow: 0 0 .7em .15em #f2c14e99; animation: luz 1.6s infinite alternate; }
+.bombillas i:nth-child(even) { animation-delay: .8s; }
+/* Solo la opacidad: animar la sombra obliga a repintarla en cada fotograma */
+@keyframes luz { to { opacity: .35; } }
+.centro { text-align: center; justify-items: center; }
+.enorme { font-size: 4.4em; } .grande { font-size: 2.6em; } .medio { font-size: 1.5em; }
+.escena:has(> .inicio) { align-content: stretch; } /* el inicio ocupa la escena entera: el cartel en medio, lo demás abajo */
+.inicio { display: grid; justify-items: center; grid-template-rows: 1fr auto; padding-bottom: 12vh; }
+.inicio .cartel { align-self: center; text-align: center; } .inicio .cartel h1 { font-size: 5.8em; padding: 3.5vh 0; text-align: center; }
+.inicio .acciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5em 1.6em; font-size: .72em; transition: opacity .5s; }
+.inicio.con-anf .acciones { opacity: .5; } .inicio.con-anf .acciones:hover, .inicio.con-anf .acciones:focus-within { opacity: 1; }
+.inicio .recuperar { background: none; color: var(--oro-claro); text-decoration: underline; text-underline-offset: .2em; font-size: .85em; }
+.sala .pista { color: var(--tenue); font-size: .8em; margin-top: 1vh; }
+.inicio .empezar { font-size: 1em; padding: .5em 1.5em; border-radius: 999px; box-shadow: 0 0 1.6em #f2c14e33; }
+/* Los ajustes: una línea discreta que los resume; al abrirla, un panel por encima con el resto de la pantalla oscurecida */
+.app summary, .ajustes summary { list-style: none; cursor: pointer; display: flex; gap: .8em; align-items: baseline; font-size: .8em; color: var(--tenue); padding: .35em 1.1em; border-radius: 999px; border: 1px solid transparent; transition: border-color .2s; }
+.app summary::-webkit-details-marker, .ajustes summary::-webkit-details-marker { display: none; }
+.app summary:hover, .app summary:focus-visible, .ajustes summary:hover, .ajustes summary:focus-visible { border-color: var(--linea); }
+.app[open] summary::before, .ajustes[open] summary::before { content: ''; position: fixed; inset: 0; background: #02040fcc; z-index: 29; cursor: default; }
+.app[open] .opc, .ajustes[open] .opc { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; width: min(1100px, 82vw); max-height: 88vh; overflow: auto; padding: 3.5vh 3vw; border-radius: 22px; background: linear-gradient(#16235cf5, #0b1440f5); border: 1px solid var(--linea); box-shadow: 0 2em 6em #000c; font-size: .9em; animation: panel .25s both; }
+@keyframes panel { from { opacity: 0; transform: translate(-50%, -47%); } }
+.app .opc > .oro, .ajustes .opc > .oro { justify-self: end; padding: .5em 2em; }
+/* El anfitrión, arriba a la derecha del inicio: un punto verde si su móvil está conectado; al abrirlo, su QR */
+.cinta .app summary { font-size: 1em; align-items: center; background: #070d2bcc; }
+.punto { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: var(--tenue); opacity: .6; margin-right: .5em; } .punto.si { background: var(--bien); opacity: 1; box-shadow: 0 0 .6em #35c27a99; }
+/* El panel del anfitrión: el QR en su tarjeta blanca, a su lado qué hacer con él y si su móvil ya está; abajo, separada, la voz
+   en off, un ajuste pequeño, apagado salvo que se encienda (encendida, el QR queda en segundo plano) */
+.app[open] .opc { width: min(860px, 66vw); padding: 0; gap: 0; overflow: hidden; }
+.app .anf { display: grid; grid-template-columns: auto 1fr; gap: 3vw; align-items: center; padding: 4.5vh 3.2vw 4vh; transition: opacity .3s; }
+.app .anf .qr { padding: 1.2vh; background: #fff; border-radius: 18px; box-shadow: 0 0 0 6px #ffffff14, 0 1.5vh 4vh #0008; }
+.app .anf .qr img { display: block; width: 24vh; height: 24vh; padding: 0; border-radius: 0; background: none; }
+.app .anf-txt { display: grid; gap: 1.2vh; justify-items: start; text-align: left; }
+.app .anf-txt .titulo { margin: 0 0 .1em; font-size: 2.4em; line-height: 1; }
+.app .anf-txt .como { margin: 0; color: var(--nieve); font-size: 1.05em; line-height: 1.35; max-width: 22em; text-wrap: pretty; }
+.app .anf-txt .nota { margin: 0; color: var(--tenue); font-size: .8em; line-height: 1.35; max-width: 30em; }
+.app .estado-anf { display: inline-flex; align-items: center; margin: .4vh 0 0; padding: .35em 1em .35em .8em; border-radius: 99px; font-size: .85em; font-weight: 600;
+  color: var(--tenue); background: #ffffff0d; border: 1px solid var(--linea); }
+.app .estado-anf .punto { animation: latido 1.6s ease-in-out infinite; } .app .estado-anf.si { color: var(--nieve); border-color: #35c27a88; background: #35c27a1f; }
+.app .estado-anf.si .punto { animation: none; }
+@keyframes latido { 50% { opacity: .2; } }
+.app .anf.apagado { opacity: .3; }
+.app .pie-app { display: flex; align-items: center; justify-content: space-between; gap: 2vw; padding: 2.4vh 3.2vw; background: #0006; border-top: 1px solid var(--linea); }
+.app .pie-app > .oro { padding: .5em 2em; }
+.vozoff { display: flex; align-items: center; gap: .8em; cursor: pointer; font-size: .7em; color: var(--tenue); }
+.vozoff input { position: absolute; opacity: 0; pointer-events: none; }
+.vozoff b { display: block; font-size: 1.15em; font-weight: 700; color: var(--nieve); line-height: 1.2; } .vozoff > span:last-child { text-align: left; }
+.vozoff small { display: block; font-size: .95em; line-height: 1.3; white-space: nowrap; }
+.vozoff .llave { position: relative; flex: none; width: 2.6em; height: 1.5em; border-radius: 99px; background: #0b1440; border: 2px solid var(--linea); transition: background .2s, border-color .2s; }
+.vozoff .llave::after { content: ''; position: absolute; top: .15em; left: .15em; width: 1em; height: 1em; border-radius: 50%; background: var(--tenue); transition: transform .2s, background .2s; }
+.vozoff.si .llave { background: var(--oro); border-color: var(--oro); } .vozoff.si .llave::after { transform: translateX(1.1em); background: #2a1c00; }
+.vozoff input:focus-visible + .llave { outline: 2px solid var(--oro); outline-offset: 2px; }
+.app .opc { color: var(--nieve); }
+.opc { display: grid; gap: 1.6vh; }
+.opc fieldset { border: 0; padding: 0; display: grid; gap: .8vh; }
+.opc legend { color: var(--tenue); font-size: .75em; margin-bottom: .6vh; }
+.seg { display: flex; gap: .5em; }
+.seg label { flex: 1; position: relative; }
+.seg input { position: absolute; opacity: 0; }
+.seg label { display: grid; } .seg span { display: grid; place-items: center; font-size: .85em; text-align: center; padding: .5em .4em; border-radius: 12px; border: 2px solid var(--linea); background: #0b144099; }
+.seg input:checked + span { border-color: var(--oro); background: #f2c14e22; color: var(--oro-claro); font-weight: 700; }
+.seg input:focus-visible + span { outline: 3px solid var(--oro-claro); outline-offset: 3px; }
+.opc input[type=text] { width: 100%; background: #0b144099; border: 2px solid var(--linea); border-radius: 12px; padding: .45em .7em; }
+.notas { font-size: .55em; color: var(--tenue); max-height: 14vh; overflow: auto; }
+.sala { display: grid; grid-template-columns: auto 1fr; gap: 5vw; align-items: center; }
+.sala img { width: 48vh; border-radius: 18px; display: block; }
+.codigo { font-size: 3.6em; font-weight: 800; letter-spacing: .1em; color: var(--oro); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.gente { display: flex; flex-wrap: wrap; gap: .5em; }
+.gente button { background: var(--panel); border: 2px solid var(--linea); border-radius: 99px; padding: .3em .9em; }
+.gente .no { opacity: .45; } .gente .si { border-color: var(--oro); color: var(--oro-claro); }
+.pregunta { display: grid; gap: 3.5vh; }
+.enun { font-size: 2.05em; font-weight: 700; line-height: 1.18; text-align: center; text-wrap: balance; }
+.enun.largo { font-size: 1.65em; }
+/* Los medios de una pregunta (medios.js). Con foto o vídeo (con-medio), la pregunta va en dos columnas desde el principio hasta el
+   resultado: el medio a la izquierda, alto, y a la derecha la pregunta, las respuestas en columna y el marcador. Así nada cambia
+   de tamaño ni de sitio al salir las respuestas, al acabar el tiempo o al descubrir la buena. El marco mide lo que su foto (--ar,
+   que pone medios.js al cargarla), hasta el alto que le deja cada sitio (--alto); el zoom ocurre dentro, sin salirse */
+/* hueco-medio y no medio: .medio es el tamaño de letra de arriba, y un texto con icono no debe volverse rejilla */
+.hueco-medio { display: grid; place-items: center; min-width: 0; min-height: 0; font-size: 1.5em; }
+.hueco-medio .marco { position: relative; overflow: hidden; aspect-ratio: var(--ar, 4 / 3); width: min(100%, calc(var(--alto, 60vh) * var(--ar, 1.3333)));
+  border-radius: .55em; border: .22em solid var(--nieve); background: #0008; box-shadow: 0 1.2vh 4vh #0007; }
+.hueco-medio .marco > img, .hueco-medio .marco > video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hueco-medio .marco > img { will-change: transform; }
+.hueco-medio .roto { display: grid; place-items: center; } .hueco-medio .roto > img, .hueco-medio .roto > video { visibility: hidden; }
+.hueco-medio .aviso-roto { position: absolute; inset: 0; display: grid; place-items: center; color: var(--nieve); opacity: .5; } .hueco-medio .aviso-roto .ico { width: 18%; height: auto; }
+.pregunta.con-medio { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 3.2vw; align-items: center; }
+.pregunta.con-medio > .hueco-medio { grid-column: 1; grid-row: 1 / span 3; }
+.pregunta.con-medio > :not(.hueco-medio) { grid-column: 2; }
+.pregunta.con-medio .enun { text-align: left; font-size: 1.6em; } .pregunta.con-medio .enun.largo { font-size: 1.35em; }
+.pregunta.con-medio .ops { grid-template-columns: 1fr; }
+/* En la columna estrecha, el comentario o el desempate del resultado: más pequeños y hacia abajo, sin tapar la última respuesta */
+.pc .escena > .pregunta.con-medio.res .marcador { align-items: flex-start; }
+.pregunta.con-medio.res .marcador .medio { font-size: 1.15em; } .pregunta.con-medio.res .marcador .titulo.grande { font-size: 1.9em; }
+.mill .pregunta.con-medio { gap: 3vh 3vw; } .mill .pregunta.con-medio .ops { gap: 2.2vh; }
+/* el marcador, absoluto, ya se mide en la columna de las respuestas (grid-column: 2), sin correrlo más */
+.mill .pregunta.con-medio > .hueco-medio { --alto: 64vh; }
+.mill .pregunta.con-medio .marcador .medio { font-size: 1.15em; } /* el comentario, bajo la columna estrecha de las respuestas */
+/* Con canción: una nota sobre la pregunta, con tres barras que bailan mientras suena */
+.hueco-medio.m-audio { justify-self: center; }
+.sonando { display: flex; align-items: center; gap: .5em; color: var(--oro); font-size: 1.5em; }
+.sonando > .ico { width: 1.3em; height: 1.3em; }
+.sonando .barras { display: flex; align-items: flex-end; gap: .14em; height: 1em; }
+.sonando .barras i { width: .2em; height: 30%; border-radius: .1em; background: currentColor; opacity: .7; transition: height .4s; }
+.sonando.suena .barras i { animation: barra .9s ease-in-out infinite alternate; } .sonando.suena .barras i:nth-child(2) { animation-delay: -.3s; } .sonando.suena .barras i:nth-child(3) { animation-delay: -.6s; }
+@keyframes barra { from { height: 25%; } to { height: 100%; } }
+.ops { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1.8vh 1.6vw; } /* las cuatro, del mismo tamaño: si una necesita dos líneas, crecen todas, y ninguna destaca por su tamaño */
+.op { position: relative; display: flex; align-items: center; gap: .7em; min-height: 3.6em; border-radius: 16px; padding: .5em 1em .5em .6em; font-size: 1.2em; font-weight: 650; color: #fff; line-height: 1.15; text-align: left; border: .16em solid transparent; }
+.op b { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #10183f; font-size: .95em; font-weight: 800; }
+.op em { margin-left: auto; font-style: normal; font-weight: 800; }
+/* La correcta lleva su marca, no solo el color (daltónicos) */
+.pc .op > .ico { margin-left: auto; width: 1.3em; height: 1.3em; } .pc .op em + .ico { margin-left: 0; }
+/* En la tele nada se recoloca al acabar el tiempo ni al descubrir la buena: la cuenta de cada respuesta y la marca de la buena
+   van en un hueco que la respuesta guarda desde el principio, y el marcador de debajo mide siempre lo mismo, diga lo que diga */
+.pc .op { padding-right: 2.6em; } .pc .escena > .pregunta .op { padding-right: 5.4em; }
+.pc .op > em { position: absolute; right: 2.5em; top: 50%; translate: 0 -50%; margin: 0; } .pc .op > .ico { position: absolute; right: .8em; top: 50%; translate: 0 -50%; margin: 0; }
+.pc .escena > .pregunta .marcador { height: 3.4em; min-height: 0; }
+.op0 { background: var(--a); } .op1 { background: var(--b); } .op2 { background: var(--c); } .op3 { background: var(--d); }
+.op.oculta { visibility: hidden; } .op.quitada { opacity: .16; } .op.leyendo, .op.elegida { border-color: var(--oro-claro); }
+.op.elegida { background: var(--oro); color: #2a1c00; }
+.op.falla { opacity: .3; } .op.acierta { border-color: #fff; color: #fff; opacity: 1; } /* la buena conserva su color: el verde ya es una de las cuatro */
+.pc .res .op.acierta { transform: scale(1.04); z-index: 1; }
+/* La pregunta no vuelve a entrar al descubrir la buena: su clave (res:) solo da la señal a lo de dentro, que es lo que se mueve */
+.escena .pregunta.a-in { animation: none; }
+/* La escalera usa el alto de la pantalla: pregunta y respuestas más grandes y con aire entre ellas (si no cabe, encaja() reduce) */
+.mill .enun { font-size: 1.95em; } .mill .op { font-size: 1.3em; min-height: 2.3em; padding-block: .3em; line-height: 1.1; } .mill .pregunta { gap: 5vh; position: relative; }
+/* Lo de debajo de las respuestas (el reloj del público, quien ayuda, el comentario) ya no guarda su hueco: aparece por debajo
+   cuando lo hay, y la pregunta con sus respuestas queda centrada junto a la escalera */
+/* Esquinas menos redondas en la escalera: un tono más formal que el de la ronda rápida */
+.mill .escalera li { border-radius: .35em; } .mill .votos i { border-radius: .25em; }
+.mill .marcador { position: absolute; top: calc(100% + 2.4vh); left: 0; right: 0; min-height: 0; }
+.marcador { display: flex; justify-content: center; align-items: center; gap: 2em; min-height: 3.2em; }
+/* Se acaba el tiempo: las respuestas se quedan quietas con su recuento, y el sello de «¡Tiempo!» */
+.cerrada .op { filter: saturate(.75); } .cerrada .op em { padding-left: .6em; font-size: 1.1em; }
+.marcador .tiempo { color: var(--oro); line-height: 1; }
+.marcador .tiempo.a-in { animation: sello .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+.reloj { font-size: 2.4em; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--oro); min-width: 1.4em; text-align: center; }
+.reloj.fin { color: var(--mal); }
+.barra { flex: 1; max-width: 46vw; height: .7em; border-radius: 9px; background: #0b1440; overflow: hidden; }
+/* La mueve screen.js con scaleX en cada fotograma: en su propia capa no repinta nada más */
+.barra i { display: block; height: 100%; width: 100%; background: var(--oro); transform-origin: left; will-change: transform; }
+.tabla { display: grid; gap: .5em; width: min(100%, 52vw); margin: 0 auto; }
+.tabla div { display: grid; grid-template-columns: 1.6em 1fr auto auto; gap: .8em; align-items: baseline; padding: .25em .9em; border-radius: 12px; background: var(--panel); }
+.tabla div:first-child { background: #f2c14e2e; }
+.tabla small { color: var(--bien); font-size: .8em; } .tabla b { font-variant-numeric: tabular-nums; }
+.mill { display: grid; grid-template-columns: 1fr 6em; gap: 3vw; align-items: center; } /* la escalera, estrecha: solo lleva los números */
+.escalera { list-style: none; padding: 0; display: flex; flex-direction: column-reverse; gap: .25em; font-size: .85em; }
+.escalera li { position: relative; isolation: isolate; padding: .18em .9em; border-radius: 9px; color: var(--tenue); display: flex; justify-content: space-between; }
+.escalera .hecho { color: var(--oro); } .escalera .ahora { color: #2a1c00; font-weight: 800; }
+.escalera .ahora::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--oro); }
+.comodines { display: flex; gap: .5em; font-size: .75em; }
+.comodines span { border: 2px solid var(--oro); border-radius: 99px; padding: .15em .8em; color: var(--oro-claro); } .comodines .gastado { opacity: .35; text-decoration: line-through; border-color: var(--linea); }
+.votos { display: flex; gap: 1.2em; justify-content: center; align-items: end; height: 20vh; }
+.votos div { width: 4em; text-align: center; } .votos i { display: block; border-radius: 8px 8px 0 0; min-height: 4px; }
+.recuerdo { position: fixed; inset: 0; z-index: 2; background: #000; display: grid; place-items: center; }
+.recuerdo.a-in { animation: fundido .9s ease both; } @keyframes fundido { from { opacity: 0; } }
+.recuerdo .hueco-medio { width: 100vw; height: 100vh; }
+.recuerdo .marco { --alto: 100vh; border: 0; border-radius: 0; box-shadow: none; background: none; }
+.recuerdo p { position: absolute; bottom: 6vh; max-width: 80vw; text-align: center; background: #000b; padding: .45em 1.1em; border-radius: 12px; font-size: 1.3em; }
+.recuerdo .cuantos { position: absolute; top: 3vh; right: 3vw; font-size: .95em; color: var(--nieve); opacity: .75; }
+/* El cierre sale del ganador sin cambiar de fondo (el del ganador sigue detrás, #fondo .f-final), una cosa tras otra: se funde todo
+   menos el trofeo; luego el trofeo crece y sube a su sitio; y luego aparece la frase en medio */
+.cierre { position: fixed; inset: 0; overflow: hidden; }
+.cierre .adios { position: absolute; inset: 0; z-index: 2; display: grid; align-content: center; animation: sale .9s .2s ease both; } .cierre .adios .copa-chica { visibility: hidden; }
+@keyframes sale { to { opacity: 0; visibility: hidden; } }
+@keyframes calmaOp { from { opacity: .22; } }
+@keyframes calmaEntra { from { opacity: 0; } } @keyframes calmaTacha { from { opacity: 1; } } /* sin movimiento: solo se funde */
+@keyframes calmaTapa { 0% { opacity: 0; } 15%, 85% { opacity: 1; } 100% { opacity: 0; } }
+.cierre .copa { position: absolute; top: 19vh; left: 0; right: 0; z-index: 3; display: grid; justify-items: center; color: var(--oro); }
+.cierre .copa .ico { width: 16vh; height: 16vh; transform-origin: 0 0; stroke-width: 1.6; filter: drop-shadow(0 0 2vh #f2c14e55); }
+.cierre .frase { position: absolute; left: 20vw; right: 20vw; top: 41vh; z-index: 3; text-align: center; font-size: 2.5em; line-height: 1.2; text-wrap: balance; text-shadow: 0 .06em .3em #000c; opacity: 0; animation: entra 1.6s 2.7s ease forwards; }
+@keyframes entra { to { opacity: 1; } }
+#mandos { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: .45em; justify-content: center; align-items: center; padding: 1vh; font-size: min(.92vw, 17px); z-index: 20; }
+#mandos button { background: #0b1440cc; border: 1px solid var(--linea); border-radius: 9px; padding: .4em .7em; color: var(--tenue); white-space: nowrap; } #mandos .oro { background: linear-gradient(#ffdf8c, var(--oro)); color: #2a1c00; border: 0; }
+#mandos { transition: opacity .5s, transform .5s; } .reposo #mandos { opacity: 0; transform: translateY(100%); pointer-events: none; } .pc.reposo { cursor: none; }
+.movil .campo { display: flex; align-items: center; gap: 10px; color: var(--tenue); } .movil .campo input { flex: 1; min-width: 0; }
+.tapa { position: fixed; inset: 0; background: #05081ce6; display: grid; place-content: center; justify-items: center; gap: 3vh; text-align: center; z-index: 30; }
+.tapa img { width: 40vh; border-radius: 16px; }
+/* Tras recargar, el aviso para seguir es solo un botón en una esquina, sin marco alrededor: la partida se sigue viendo detrás. Un
+   halo dorado se enciende y se apaga despacio a su alrededor para que se vea desde el sofá */
+.tapa.chica { inset: auto 3.2vh 3.2vh auto; background: none; display: block; padding: 0; font-size: .85em; }
+.tapa.chica .oro { display: flex; align-items: center; gap: .55em; padding: .65em 1.5em .65em 1.2em; border-radius: 999px; box-shadow: 0 .5em 1.6em #0009, 0 0 0 .18em #ffe3a040; animation: halo 2.4s ease-in-out infinite; }
+.tapa.chica .oro .ico { width: 1em; height: 1em; }
+@keyframes halo { 50% { box-shadow: 0 .5em 1.6em #0009, 0 0 0 .42em #ffe3a01c; } }
+
+/* ---------- La tele con iconos (screen.js): menos palabras, más a la vista ---------- */
+.pc .titulo .ico { width: .8em; height: .8em; vertical-align: -.05em; }
+.pc .oro, .inicio .recuperar, .pc button.pista { display: inline-flex; align-items: center; justify-content: center; gap: .45em; }
+.pc .oro kbd, .pc .pista kbd { font: inherit; font-size: .72em; opacity: .7; border: 1px solid currentColor; border-radius: 4px; padding: 0 .3em; line-height: 1.3; }
+/* Los mandos: lo principal con icono y una palabra; lo de la tele, solo icono; la tecla, pequeña al lado */
+#mandos button { display: inline-flex; align-items: center; gap: .4em; }
+#mandos .solo { padding: .4em .55em; gap: .3em; } #mandos .solo .ico { width: 1.35em; height: 1.35em; }
+#mandos kbd { font: inherit; font-size: .72em; opacity: .7; border: 1px solid currentColor; border-radius: 4px; padding: 0 .3em; line-height: 1.3; }
+#mandos .oro kbd { border-color: #2a1c0066; }
+#mandos .off { opacity: .55; }
+#mandos .hueco { width: 1.4em; flex: none; }
+#mandos .punto { width: .45em; height: .45em; margin: 0 0 .9em -.55em; }
+/* El inicio: los ajustes, un icono y su resumen; las opciones, con su icono encima */
+.ajustes summary { align-items: center; } .ajustes summary > .ico, .resumen .ico { color: var(--oro-claro); }
+.pc .seg span .ico { width: 1.6em; height: 1.6em; margin-bottom: .2em; }
+.cinta .app summary { gap: .5em; } .cinta .app summary .ico { width: 1.4em; height: 1.4em; } .cinta .app summary .punto { margin: 0; }
+.cinta .arriba { display: flex; align-items: center; gap: .6em; } .cinta .arriba > .solo { display: grid; place-items: center; padding: .35em; border-radius: 999px; background: #070d2bcc; border: 1px solid transparent; color: var(--tenue); } .cinta .arriba > .solo:hover, .cinta .arriba > .solo:focus-visible { border-color: var(--linea); } .cinta .arriba > .solo .ico { width: 1.4em; height: 1.4em; }
+/* La sala: cuánta gente hay y, en cada nombre, si su móvil sigue conectado */
+.sala .cuantos { display: flex; align-items: center; gap: .45em; color: var(--tenue); } .sala .cuantos b { color: var(--nieve); font-size: 1.35em; }
+.gente button { display: inline-flex; align-items: center; } .gente .punto { margin-right: .45em; } .gente .si .ico { color: var(--oro); margin-left: .35em; }
+.sala button.pista { background: none; padding: 0; justify-self: start; }
+/* Quién ha respondido: un punto por persona */
+.cuenta { display: inline-flex; align-items: center; gap: .5em; color: var(--tenue); } .cuenta .ico { width: 1.3em; height: 1.3em; } .cuenta b { color: var(--nieve); }
+.puntitos { display: inline-flex; gap: .3em; }
+.puntitos i { width: .75em; height: .75em; border-radius: 50%; border: 2px solid var(--linea); transition: background .3s, border-color .3s; }
+.puntitos i.si { background: var(--oro); border-color: var(--oro); }
+.tabla span .ico { color: var(--oro); }
+.marcador .bien > .ico { color: var(--bien); } .marcador .mal > .ico { color: var(--mal); }
+.comodines span { display: inline-flex; align-items: center; gap: .35em; }
+/* Antes de cada turno: cómo les fue a los anteriores, en fichas */
+.presenta .hechos { display: flex; flex-wrap: wrap; justify-content: center; gap: .6em; font-size: 1.2em; } .presenta .hechos:empty { display: none; }
+.presenta .hechos span { display: inline-flex; align-items: baseline; gap: .4em; background: var(--panel); border: 1px solid var(--linea); border-radius: 99px; padding: .2em .9em; }
+.presenta .hechos b { color: var(--oro); } .presenta .hechos small { color: var(--tenue); font-size: .75em; }
+.presenta.a-in .hechos { animation: aparece 1s 2.2s both; }
+.sello .medio .ico { color: var(--oro); }
+.tapa .estado { color: var(--tenue); }
+
+/* ---------- Móviles ---------- */
+.movil #app { min-height: 100dvh; max-width: 560px; margin: 0 auto; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+.movil .cab { display: flex; justify-content: space-between; gap: 10px; color: var(--tenue); } .movil .cab b { color: var(--nieve); }
+.movil .cuerpo { flex: 1; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.movil .txt { font-size: 21px; font-weight: 650; text-align: center; text-wrap: balance; }
+.movil .big { font-size: 38px; text-align: center; } .movil .sub { text-align: center; color: var(--tenue); font-size: 19px; }
+.movil .ops { grid-template-columns: 1fr; gap: 12px; } .movil .op { min-height: 76px; font-size: 21px; width: 100%; border-width: 4px; }
+.movil .nombres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.movil .nombres button { background: var(--panel); border: 2px solid var(--linea); border-radius: 14px; min-height: 58px; font-size: 20px; font-weight: 650; padding: 6px 10px; }
+.movil input { width: 100%; font-size: 24px; text-align: center; padding: 14px; border-radius: 14px; border: 2px solid var(--linea); background: #0b1440; }
+.movil .oro { min-height: 64px; font-size: 21px; width: 100%; }
+.movil .leer { background: #0b144099; border-radius: 16px; padding: 14px; display: grid; gap: 10px; font-size: 21px; } .movil .leer ol { list-style: none; padding: 0; display: grid; gap: 6px; } .movil .leer .ok { color: var(--bien); font-weight: 750; } .movil .leer .no { opacity: .35; }
+.movil .pulso { font-size: 54px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.bien { color: var(--bien); } .mal { color: var(--mal); }
+.movil .leer .lleva { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--oro-claro); font-weight: 650; } .movil .leer .lleva .ico { width: 18px; height: 18px; flex: none; }
+.movil .leer .pend { opacity: .45; } .movil .leer small { color: var(--tenue); font-weight: 500; }
+.movil .enlace { background: none; color: var(--tenue); text-decoration: underline; text-underline-offset: 3px; padding: 12px; font-size: 16px; }
+.movil details { background: #0b144066; border-radius: 14px; } .movil details button { background: none; border: 1px solid var(--linea); border-radius: 10px; padding: 8px 12px; margin: 4px; }
+/* El degradado fijo del fondo hace repintar toda la pantalla al desplazarse en el móvil */
+.movil { background-attachment: scroll; }
+/* Sin conexión: lo de siempre se queda a la vista, apagado y sin poder tocarlo, hasta que vuelva */
+.movil.corte .cuerpo, .movil.corte footer { opacity: .45; pointer-events: none; transition: opacity .3s; }
+/* El anfitrión: la clasificación, compacta, con el nombre a la izquierda y los puntos a la derecha */
+.movil .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 18px; counter-reset: puesto; }
+.movil .lista li { display: grid; grid-template-columns: 1.8em 1fr auto; gap: 8px; align-items: baseline; padding: 4px 2px; border-bottom: 1px solid #33448f66; font-variant-numeric: tabular-nums; }
+.movil .lista li::before { counter-increment: puesto; content: counter(puesto) '.'; color: var(--tenue); }
+.movil .lista li > :last-child { text-align: right; }
+/* Las respuestas que el anfitrión toca para marcarlas */
+.movil .leer li.marcada button { border-color: var(--oro); }
+/* La cuenta atrás pequeña de los jugadores */
+.movil .reloj.mini { font-size: 28px; text-align: center; font-variant-numeric: tabular-nums; color: var(--oro); }
+/* ---------- Móviles: iconos y menos texto (phone.js) ---------- */
+/* Botones con icono: el icono delante y centrado con el texto */
+.movil .oro, .movil .enlace, .movil .suave, .movil .nombres button { display: flex; align-items: center; justify-content: center; gap: .45em; }
+.movil .oro .ico { width: 1.2em; height: 1.2em; }
+.movil .suave { background: none; padding: 14px; color: var(--tenue); }
+.movil .titulo .ico { width: .8em; height: .8em; vertical-align: -.08em; margin-right: .2em; }
+.movil .chico { font-size: 15px; }
+/* La cabecera: quién eres o «Anfitrión» con su icono; a la derecha, una píldora (puntos, o pregunta n/N) */
+.movil .cab { align-items: center; min-height: 34px; }
+.movil .cab b { display: inline-flex; align-items: center; gap: .4em; font-size: 19px; } .movil .cab b .ico { color: var(--oro); }
+.movil .pill { display: inline-flex; align-items: center; gap: .3em; padding: 4px 12px; border-radius: 99px; background: #0b144099; border: 1px solid var(--linea); color: var(--nieve); font-weight: 700; font-variant-numeric: tabular-nums; }
+.movil .pill small { color: var(--tenue); font-weight: 500; font-size: .85em; margin-left: -.3em; } .movil .pill .ico { color: var(--oro); }
+/* Pantallas de espera: un icono grande en un círculo, encima del título */
+.movil .emblema { display: grid; place-items: center; width: 92px; height: 92px; margin: 0 auto -2px; border-radius: 50%; background: #0b144099; border: 2px solid var(--linea); color: var(--oro); }
+.movil .emblema .ico { width: 46px; height: 46px; } .movil .emblema.bien { color: var(--bien); border-color: #35c27a66; }
+/* Una línea con icono, y las etiquetas pequeñas de cada grupo */
+.movil .nota { text-wrap: balance; } .movil .nota .ico { color: var(--oro); width: 1.2em; height: 1.2em; margin-right: .35em; vertical-align: -.22em; } .movil .nota b { color: var(--nieve); }
+.movil .etq { display: flex; align-items: center; gap: .4em; color: var(--tenue); font-size: 15px; font-weight: 650; margin: 2px 2px -6px; } .movil .etq span { font-weight: 500; }
+/* La buena, en su color, cuando no era la tuya */
+.movil .era { min-height: 60px; font-size: 19px; background: #138a4e; border-color: #d4ffe8; } .movil .era > .ico { margin-left: auto; width: 26px; height: 26px; }
+/* Filas y rejillas de botones iguales: icono encima, texto corto debajo */
+.movil .fila { display: flex; gap: 8px; }
+.movil .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; }
+.movil .fila button, .movil .rejilla button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; margin: 0; padding: 8px 6px; background: var(--panel); border: 2px solid var(--linea); border-radius: 14px; font-size: 15px; font-weight: 650; line-height: 1.15; text-align: center; }
+.movil .fila button .ico, .movil .rejilla button .ico { width: 24px; height: 24px; }
+.movil .fila button.si, .movil .rejilla button.si, .movil .nombres button.si { border-color: var(--oro); color: var(--oro-claro); background: #f2c14e1f; }
+.movil .fila small { color: var(--tenue); font-weight: 500; }
+.movil footer { display: flex; flex-direction: column; gap: 12px; }
+/* El anfitrión: pegado arriba, sin hueco vacío encima; la pausa, un cuadrado al lado del botón principal */
+.movil[data-rol="pres"] .cuerpo { justify-content: flex-start; }
+.movil .mando { display: flex; gap: 10px; } .movil .mando .oro { flex: 1 1 0; min-width: 0; }
+.movil .cuadro { flex: none; width: 64px; min-height: 64px; display: grid; place-items: center; border-radius: 14px; background: var(--panel); border: 2px solid var(--linea); } .movil .cuadro .ico { width: 28px; height: 28px; }
+/* Con la partida en marcha, los mandos del anfitrión, algo más grandes y separados que los demás: cuesta más equivocarse de botón.
+   El hueco que queda, para la zona de gestos */
+.movil[data-rol="pres"] footer:has(.mando, .fila) { gap: 20px; padding-top: 6px; }
+.movil[data-rol="pres"] .mando { gap: 18px; }
+.movil[data-rol="pres"] .mando .oro, .movil[data-rol="pres"] .mando .cuadro { min-height: clamp(68px, 10dvh, 88px); border-radius: 16px; }
+.movil[data-rol="pres"] .mando .oro { font-size: 22px; } .movil[data-rol="pres"] .mando .oro .ico { width: 1.25em; height: 1.25em; }
+.movil[data-rol="pres"] .mando .cuadro { width: clamp(68px, 19vw, 84px); } .movil[data-rol="pres"] .mando .cuadro .ico { width: 30px; height: 30px; }
+.movil[data-rol="pres"] footer .fila { gap: 14px; }
+.movil[data-rol="pres"] footer .fila button { min-height: 64px; font-size: 16px; border-radius: 14px; } .movil[data-rol="pres"] footer .fila button .ico { width: 26px; height: 26px; }
+/* La zona de gestos llena el hueco entre la pregunta y los botones; el navegador no se lleva el gesto para desplazar la página */
+.movil .gestos { position: relative; flex: 1 1 auto; min-height: 104px; display: grid; grid-template-columns: 1fr 1fr; align-content: center; align-items: start; gap: 10px; padding: 14px 10px 10px; border: 2px dashed var(--linea); border-radius: 20px; color: var(--tenue); font-size: 18px; font-weight: 650; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; transition: border-color .2s, background .2s; }
+/* El letrero va sobre el borde, como un título de recuadro: todo el alto queda para los dos gestos, uno al lado del otro */
+.movil .gestos small { position: absolute; top: 0; left: 50%; transform: translate(-50%, -55%); padding: 0 .7em; border-radius: 6px; background: var(--noche); font-size: 14px; font-weight: 500; letter-spacing: .04em; white-space: nowrap; }
+.movil .gestos p { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; color: var(--nieve); line-height: 1.15; text-wrap: balance; } .movil .gestos p.nada { opacity: .35; }
+.movil .gestos .flecha { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--linea); color: var(--oro); font-size: 24px; line-height: 1; }
+.movil .gestos.si { border-color: var(--oro); background: #f2c14e1a; } .movil .gestos.no { border-color: var(--mal); background: #c933451a; }
+/* Durante la partida, el móvil del anfitrión no cambia de forma: lo que se lee, la zona de gestos y los botones miden siempre lo mismo.
+   Lo que no cabe en lo de leer se desplaza dentro de su zona; un botón que no toca deja su hueco */
+.movil.juego #app { height: 100dvh; min-height: 0; } .movil.juego, .movil.juego * { touch-action: none; } /* el navegador no se lleva ningún gesto: todos son de la partida */
+.movil.juego .cuerpo { min-height: 0; display: grid; grid-template-rows: minmax(0, 5fr) minmax(0, 2fr); grid-template-columns: minmax(0, 1fr); align-content: stretch; justify-content: stretch; gap: 14px; }
+.movil.juego .contenido { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.movil.juego .contenido .emblema { margin-top: 8px; }
+.movil.juego .contenido .leer { font-size: 19px; gap: 6px; padding: 10px 14px; } .movil.juego .contenido .leer ol { gap: 3px; }
+.movil .enmarcha { display: flex; align-items: center; gap: 16px; } .movil .enmarcha .pulso { flex: none; min-width: 1.6em; } .movil .enmarcha .progreso { flex: 1; }
+.movil.juego .contenido .pulso { font-size: 40px; line-height: 1.1; }
+.movil.juego .mando { height: clamp(68px, 10dvh, 88px); } .movil.juego .mando > * { height: 100%; min-height: 0; }
+.movil.juego footer .fila { height: 68px; } .movil.juego footer .fila > * { height: 100%; min-height: 0; }
+.movil.juego .gestos { min-height: 0; }
+.movil.juego .contenido .lista { font-size: 17px; } .movil.juego .contenido .lista li { padding: 2px; }
+/* «Más», durante la partida, se abre por encima de los botones, sin mover nada de su sitio */
+.movil.juego footer { position: relative; } .movil.juego details.mas { position: static; }
+.movil.juego details.mas[open] .panel { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 5; display: grid; gap: 10px; padding: 14px; border-radius: 18px; background: linear-gradient(#16235c, #0b1440); border: 1px solid var(--linea); box-shadow: 0 -1em 3em #000a, 0 0 0 100vmax #02040f99; max-height: calc(100dvh - 290px); overflow-y: auto; /* y phone.js altoMas() lo ajusta al hueco real */ overscroll-behavior: contain; touch-action: pan-y; }
+.movil.juego details.mas .panel * { touch-action: pan-y; }
+.movil.juego details.mas .panel.sigue::after { content: ''; position: sticky; bottom: -14px; height: 40px; margin: -40px -14px -14px; background: linear-gradient(#0b144000, #0b1440 85%); pointer-events: none; } /* abajo hay más */
+.movil.juego details.mas .panel { scrollbar-width: none; } .movil.juego details.mas .panel::-webkit-scrollbar { display: none; } /* sin barra que choque con las esquinas: el difuminado ya avisa */
+@media (max-height: 760px) { .movil.juego .interr small { display: none; } .movil.juego .interr { min-height: 42px; } } /* en un móvil bajo, sin la explicación de cada ajuste */ /* «Más» se desliza para ver lo de abajo, y ahí deslizar no es un gesto */
+.movil.juego .hueco { visibility: hidden; } .movil.juego .fila .hueco { flex: 1; }
+/* En una pantalla baja, flechas algo más pequeñas y menos aire, para que los botones no se salgan por abajo */
+@media (max-height: 760px) { .movil .gestos { min-height: 72px; padding: 10px 8px 6px; } .movil .gestos .flecha { width: 36px; height: 36px; } .movil[data-rol="pres"] footer:has(.mando, .fila) { gap: 16px; } .movil[data-rol="pres"] .mando { gap: 14px; } }
+/* «Más», plegado: una flecha que gira en vez del triángulo del navegador */
+.movil details.mas { padding: 10px 12px; } .movil details.mas > * + * { margin-top: 10px; } .movil details.mas .panel > * + * { margin-top: 10px; } .movil.juego details.mas .panel > * + * { margin-top: 0; }
+.movil details.mas summary { display: flex; align-items: center; gap: .45em; list-style: none; font-weight: 650; color: var(--tenue); padding: 4px 2px; cursor: pointer; } .movil details.mas summary::-webkit-details-marker { display: none; }
+.movil details.mas summary::after { content: ''; margin: 0 4px 0 auto; width: .45em; height: .45em; border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-.15em) rotate(45deg); transition: transform .2s; }
+.movil details.mas[open] summary::after { transform: translateY(.1em) rotate(-135deg); }
+/* Los jugadores: chips con un punto verde si están conectados */
+.movil .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* «Más», por apartados: cada ajuste es una fila con su nombre, para qué sirve y un interruptor que dice si está puesto */
+.movil .aj { display: grid; gap: 8px; } .movil .aj + .aj { padding-top: 10px; border-top: 1px solid #33448f66; }
+.movil .aj .etq { margin: 0 2px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; } .movil .aj .etq .ico { width: 16px; height: 16px; }
+.movil .interrs { display: grid; gap: 6px; }
+.movil .interr { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 6px 12px; min-height: 48px; text-align: left; color: var(--nieve); background: var(--panel); border: 1px solid var(--linea); border-radius: 12px; }
+.movil .interr .ico-aj .ico { width: 22px; height: 22px; color: var(--tenue); } .movil .interr.si .ico-aj .ico { color: var(--oro); }
+.movil .interr b { display: block; font-size: 16px; font-weight: 700; } .movil .interr small { display: block; font-size: 12.5px; color: var(--tenue); line-height: 1.2; }
+.movil .llave { position: relative; width: 44px; height: 26px; border-radius: 99px; background: #0b1440; border: 2px solid var(--linea); transition: background .2s, border-color .2s; }
+.movil .llave::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--tenue); transition: transform .2s, background .2s; }
+.movil .interr.si .llave { background: var(--oro); border-color: var(--oro); } .movil .interr.si .llave::after { transform: translateX(18px); background: #2a1c00; }
+.movil .rejilla.peligro button { min-height: 48px; flex-direction: row; gap: 8px; color: #ffc2c8; border-color: #ff6b7866; background: #ff6b7814; }
+.movil .aj .sub.chico { margin: 0 2px; text-align: left; }
+.movil .chip { display: inline-flex; align-items: center; margin: 0; padding: 6px 12px; border-radius: 99px; background: var(--panel); border: 1px solid var(--linea); font-size: 16px; font-weight: 600; }
+.movil .cuerpo .chips { justify-content: center; } .movil .cuerpo .chip { font-size: 19px; padding: 8px 14px; }
+/* Cuántos van: una barra y la cuenta; llena, en verde */
+.movil .progreso { display: flex; align-items: center; gap: 10px; color: var(--tenue); font-size: 19px; }
+.movil .progreso .ico { width: 24px; height: 24px; color: var(--oro); }
+.movil .tira { flex: 1; height: 12px; border-radius: 99px; background: #0b1440; border: 1px solid var(--linea); overflow: hidden; }
+.movil .tira i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--oro), var(--oro-claro)); }
+.movil .progreso b { color: var(--nieve); font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: right; }
+.movil .progreso.lleno .tira i { background: var(--bien); } .movil .progreso.lleno .ico { color: var(--bien); }
+/* Lo que lee el anfitrión: la letra en su color; el reparto o el voto, una barra de fondo en cada respuesta */
+.movil .leer li { display: flex; align-items: center; gap: .5em; padding: 4px 6px; border-radius: 10px; background: linear-gradient(90deg, #ffffff1f var(--p, 0%), transparent 0); }
+.movil .leer li button { display: flex; align-items: center; gap: .5em; margin: -4px -6px; width: calc(100% + 12px); text-align: left; color: inherit; background: none; border: 1px solid var(--linea); padding: 8px 10px; border-radius: 10px; }
+.movil .leer li span { flex: 1; }
+/* La correcta en el Millonario, solo en el móvil del anfitrión: un punto que casi no se ve, para quien sabe que está ahí */
+.movil .leer .pista { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--tenue); opacity: .45; } .movil .leer li small { font-variant-numeric: tabular-nums; }
+.movil .leer .l { flex: none; width: 1.55em; height: 1.55em; border-radius: 50%; display: grid; place-items: center; font-size: .8em; font-weight: 800; color: #fff; }
+.movil .leer .marcada { color: var(--oro-claro); }
+/* Sin conexión: una píldora arriba mientras dure */
+.movil .sinconexion { display: none; position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 60; align-items: center; gap: .5em; padding: 8px 16px; border-radius: 99px; background: var(--mal); color: #2a0008; font-weight: 750; box-shadow: 0 6px 20px #0008; white-space: nowrap; }
+.movil.corte .sinconexion { display: flex; }
+/* ---------- Movimiento de la tele ---------- */
+/* Fondo de cada ronda: en la rápida, manchas de los cuatro colores que flotan; en la escalera, dos focos que barren un escenario a oscuras */
+#fondo, #fondo > div { position: fixed; inset: 0; pointer-events: none; }
+/* La capa que no se ve también se esconde, tras el mismo fundido de 1,4 s, para que no se pinte ni se anime por detrás */
+#fondo > div { opacity: 0; visibility: hidden; transition: opacity 1.4s, visibility 0s 1.4s; overflow: hidden; }
+[data-ronda=rapida] #fondo .f-rapida, [data-ronda=escalera] #fondo .f-escalera { opacity: 1; visibility: visible; transition: opacity 1.4s, visibility 0s; }
+/* Manchas difusas hechas con degradados, sin filter: blur, que en una tele obliga a recalcular el desenfoque en cada fotograma */
+#fondo .f-rapida i { position: absolute; width: 80vmax; height: 80vmax; border-radius: 50%; background: radial-gradient(closest-side, var(--m) 0%, transparent 100%) !important; opacity: .3; animation: deriva 22s ease-in-out infinite alternate; will-change: transform; }
+#fondo .f-rapida i:nth-child(1) { --m: var(--a); left: -27vmax; top: -31vmax; }
+#fondo .f-rapida i:nth-child(2) { --m: var(--b); right: -29vmax; top: -19vmax; animation-delay: -6s; animation-duration: 26s; }
+#fondo .f-rapida i:nth-child(3) { --m: var(--c); left: -19vmax; bottom: -39vmax; animation-delay: -12s; animation-duration: 24s; }
+#fondo .f-rapida i:nth-child(4) { --m: var(--d); right: -25vmax; bottom: -35vmax; animation-delay: -3s; animation-duration: 28s; }
+@keyframes deriva { 50% { transform: translate(9vmax, 6vmax) scale(1.12); } 100% { transform: translate(-6vmax, 10vmax) scale(.92); } }
+#fondo .f-escalera { background: url(art/ladder-stage.webp) center / cover no-repeat, radial-gradient(60% 45% at 50% 108%, #2a3f9a66, transparent 70%), radial-gradient(130% 90% at 50% 50%, transparent 40%, #02040fdd 100%); }
+/* El foco gira en <i> y su forma recortada va en <b>: con el clip-path en la capa que gira, se recalcula en cada fotograma */
+/* Fondos ilustrados (public/art, docs/artwork.md): una capa por pantalla sobre la de hoy; si falta el archivo, se ve la de hoy */
+#fondo .f-inicio { background: url(art/start-backdrop.webp) center / cover no-repeat; }
+#fondo .f-sala { background: url(art/waiting-room.webp) center / cover no-repeat; }
+#fondo .f-podio { background: url(art/podium-backdrop.webp) center / cover no-repeat; filter: brightness(.7); }
+#fondo .f-final { background: url(art/winner-backdrop.webp) center / cover no-repeat; filter: brightness(.7); }
+[data-fase=inicio] #fondo .f-inicio, [data-fase=sala] #fondo .f-sala, [data-fase=finKahoot] #fondo .f-podio, [data-fase=final] #fondo .f-final, [data-fase=cierre] #fondo .f-final { opacity: 1; visibility: visible; transition: opacity 1.4s, visibility 0s; }
+#fondo .f-escalera i { position: absolute; bottom: -12vh; width: 34vw; height: 135vh; transform-origin: 50% 100%; animation: foco 11s ease-in-out infinite alternate; will-change: transform; }
+#fondo .f-escalera i > b { position: absolute; inset: 0; background: linear-gradient(to top, #b9c8ff38, #b9c8ff10 55%, transparent); clip-path: polygon(44% 100%, 56% 100%, 100% 0, 0 0); }
+#fondo .f-escalera i:nth-child(1) { left: 2vw; --desde: 24deg; --hasta: 6deg; }
+#fondo .f-escalera i:nth-child(2) { right: 2vw; --desde: -24deg; --hasta: -6deg; animation-delay: -5.5s; }
+@keyframes foco { from { transform: rotate(var(--desde)); } to { transform: rotate(var(--hasta)); } }
+/* Quietas mientras su ronda no está en pantalla (va después de los animation de arriba, que lo reinician) */
+#fondo > :is(.f-rapida, .f-escalera) > i { animation-play-state: paused; }
+[data-ronda=rapida] #fondo .f-rapida > i, [data-ronda=escalera] #fondo .f-escalera > i { animation-play-state: running; }
+
+/* Lo que aparece: una vez, al entrar (common.js, animar) */
+.a-in { animation: aparece .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--retraso, 0s); }
+@keyframes aparece { from { opacity: 0; transform: translateY(2.2vh); } }
+.enun.a-in { animation-name: enunciado; animation-duration: .7s; }
+/* Sin filter: blur, que obliga a recalcular el desenfoque en cada fotograma */
+@keyframes enunciado { from { opacity: 0; transform: translateY(3vh) scale(.96); } }
+.op.a-in { animation-name: salta; animation-duration: .5s; animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes salta { from { opacity: 0; transform: scale(.7); } }
+/* Las respuestas del Kahoot: los cuatro huecos esperan apagados en su color (la pregunta no salta), y cada uno se da la vuelta
+   como una ficha y aparece encendido, con su texto, uno detrás de otro. En la escalera, .mill .op.a-in, más abajo, lo cambia */
+.pc .op.vacia, .pc .op.oculta { visibility: visible; opacity: .22; box-shadow: none; } .pc .op.vacia > span, .pc .op.oculta > span { visibility: hidden; }
+.pc .op.a-in { animation: volteo .8s cubic-bezier(.3, 1.2, .5, 1) both; animation-delay: var(--retraso, 0s); }
+.pc .op.a-in > span { animation: asoma .8s both; animation-delay: var(--retraso, 0s); }
+@keyframes volteo { 0% { opacity: .22; transform: perspective(40em) rotateX(0); } 40% { opacity: .3; transform: perspective(40em) rotateX(88deg); }
+  41% { opacity: 1; filter: brightness(1.7); transform: perspective(40em) rotateX(-88deg); } 75% { filter: brightness(1.1); transform: perspective(40em) rotateX(7deg); } }
+@keyframes asoma { 0%, 41% { opacity: 0; } }
+.op { transition: opacity .4s, background-color .4s, border-color .3s, transform .3s; }
+.op.leyendo { transform: scale(1.03); box-shadow: 0 0 1.2em #ffe3a055; }
+.res.a-in .op.acierta { animation: acierta 1s .15s both; }
+@keyframes acierta { 0% { transform: scale(1); } 30% { transform: scale(1.09); box-shadow: 0 0 2.4em #ffffffbb; filter: brightness(1.25); } }
+.op.acierta { box-shadow: 0 0 1em #ffffff55; }
+.op.elegida.falla { opacity: 1; background: #8c2a36; color: #fff; border-color: var(--mal); }
+.res.a-in .op.elegida.falla { animation: tiembla .5s .15s both; }
+@keyframes tiembla { 20%, 60% { transform: translateX(-1.2vw); } 40%, 80% { transform: translateX(1.2vw); } }
+.res.a-in .tabla > div { animation: fila .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.7s + var(--i) * .1s); }
+@keyframes fila { from { opacity: 0; transform: translateX(-4vw); } }
+.res.a-in .op.falla:not(.elegida) { animation: apaga .6s both; }
+@keyframes apaga { from { opacity: 1; } }
+/* Los brillos que laten: la sombra es fija en un ::after y solo cambia su opacidad, que no obliga a repintar */
+.definitiva .op.elegida { animation: late 1.1s ease-in-out infinite alternate; }
+.definitiva .op.elegida::after { content: ''; position: absolute; inset: -.16em; border-radius: inherit; box-shadow: 0 0 2em .2em #f2c14eaa; opacity: 0; pointer-events: none; animation: brillo 1.1s ease-in-out infinite alternate; }
+@keyframes late { to { transform: scale(1.025); } }
+.reloj.fin { animation: late-reloj .5s ease-in-out infinite alternate; }
+@keyframes late-reloj { to { transform: scale(1.18); } }
+.barra i { background: linear-gradient(90deg, var(--oro), var(--oro-claro)); transition: background .3s; }
+.barra.fin i { background: var(--mal); }
+.votos.a-in i { animation: crece 1.4s cubic-bezier(.2, .8, .2, 1) both; transform-origin: bottom; }
+@keyframes crece { from { transform: scaleY(0); } }
+@keyframes brillo { to { opacity: 1; } }
+/* La escalera no llama la atención: lo único que se mueve es el bloque dorado, que sube un peldaño cuando la luz se ha vuelto a
+   abrir sobre la pregunta nueva (screen.js no lo da por hecho bajo la cortinilla). Los números no se mueven: solo cambian de color */
+.escalera.a-in li.ahora:not(:first-child)::before { animation: bloque .9s var(--tras-luz, 2.7s) cubic-bezier(.45, 0, .2, 1) both; }
+.escalera.a-in li.ahora:not(:first-child) { animation: bloqueTexto .9s var(--tras-luz, 2.7s) both; }
+.escalera.a-in li:has(+ li.ahora) { animation: bloqueDeja .9s var(--tras-luz, 2.7s) both; }
+[data-final=si] .escalera { --tras-luz: 3.3s; } /* la cortinilla de la pregunta final dura más */
+@keyframes bloque { from { transform: translateY(calc(100% + .25em)); } }
+@keyframes bloqueTexto { from { color: var(--tenue); } }
+@keyframes bloqueDeja { from { color: #2a1c00; } }
+/* El podio: tres peanas que suben al empezar; quien queda en cada puesto aparece encima, del tercero al primero */
+.clasif { display: grid; gap: 2vh; justify-items: center; text-align: center; }
+.clasif > h1 { font-size: 1.9em; text-shadow: 0 0 .35em #070d2b, 0 0 .9em #070d2b; }
+.podio { display: grid; grid-template-columns: repeat(3, 14em); align-items: end; gap: 1vw; }
+.puesto { display: grid; align-content: end; }
+.quien { display: grid; align-content: end; justify-items: center; min-height: 5.6em; padding: 0 .3em .5em; }
+.quien .nombre { font-size: 1.6em; font-weight: 800; line-height: 1.05; }
+.quien b { color: var(--oro); font-variant-numeric: tabular-nums; }
+.quien p { font-size: .72em; color: var(--oro-claro); text-wrap: balance; text-shadow: 0 0 .3em #070d2b, 0 0 .8em #070d2b; }
+.p1 .quien .nombre { font-size: 2.2em; color: var(--oro-claro); }
+.peana { display: grid; justify-items: center; padding-top: .2em; border-radius: .5em .5em 0 0; transform-origin: bottom; box-shadow: inset 0 .25em 0 #ffffff55, 0 1em 2em #0006; }
+.peana .titulo { font-size: 3em; text-shadow: 0 .04em 0 #fff6; }
+.p1 .peana { height: 25vh; background: linear-gradient(#ffe08a, #c9961f); } .p1 .peana .titulo { color: #5a3d00; }
+.p2 .peana { height: 18vh; background: linear-gradient(#eef1f8, #8e9ab3); } .p2 .peana .titulo { color: #2c3650; }
+.p3 .peana { height: 12vh; background: linear-gradient(#eab084, #9a5a2c); } .p3 .peana .titulo { color: #4a2410; }
+.peana.a-in { animation-name: levanta; animation-duration: 1s; }
+@keyframes levanta { from { transform: scaleY(0); } }
+.quien.a-in { animation: podio .8s cubic-bezier(.3, 1.5, .5, 1) both; }
+/* El primero brilla con una sombra fija: hacerla latir repintaba el texto en cada fotograma */
+.p1 .quien.a-in { animation: podio 1s cubic-bezier(.3, 1.5, .5, 1) both; text-shadow: 0 0 .6em #f2c14e99; }
+@keyframes podio { from { opacity: 0; transform: scale(.4) translateY(6vh); } }
+.resto { list-style: none; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 14em)); justify-content: center; gap: .4em .7em; font-size: .72em; }
+.resto li { display: grid; grid-template-columns: 1.5em 1fr auto; gap: .5em; align-items: baseline; padding: .25em .8em; border-radius: 10px; background: #16235ccc; text-align: left; }
+.resto li span:first-child { color: var(--tenue); } .resto b { font-variant-numeric: tabular-nums; }
+.sello.a-in .titulo { animation: sello 1s cubic-bezier(.3, 1.6, .5, 1) .15s both; }
+@keyframes sello { from { opacity: 0; transform: scale(2.2); } }
+.gente button.a-in { animation-name: salta; animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); }
+.sala.a-in img { animation: salta .7s .1s cubic-bezier(.3, 1.5, .5, 1) both; }
+
+/* La cortinilla entre preguntas del Kahoot: sin barridos ni pasadas de color, que marean. La pantalla se funde a oscuro, el número
+   sube un poco y se queda, debajo cuatro rayitas con los colores de las respuestas se van alargando, y todo se funde otra vez.
+   Tapa del todo al 30 % de sus 2,6 s, antes del 38 % al que screen.js pinta la pregunta nueva */
+.cortinilla { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
+.cortinilla.c-rapida { background: radial-gradient(70vw 60vh at 50% 50%, #1c2458, var(--telon)); animation: funde 2.6s ease both; }
+@keyframes funde { 0% { opacity: 0; } 30%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.cortinilla .fichas { display: flex; justify-content: center; gap: 1vw; margin-top: 3vh; }
+.cortinilla .fichas i { width: 3.4vw; height: .8vh; border-radius: 99px; transform-origin: left; animation: ficha 2.6s cubic-bezier(.2, .8, .2, 1) both; }
+.cortinilla .fichas i:nth-child(1) { background: var(--a); } .cortinilla .fichas i:nth-child(2) { background: var(--b); animation-delay: .1s; }
+.cortinilla .fichas i:nth-child(3) { background: var(--c); animation-delay: .2s; } .cortinilla .fichas i:nth-child(4) { background: var(--d); animation-delay: .3s; }
+@keyframes ficha { 0%, 30% { opacity: 0; transform: scaleX(0); } 48% { opacity: 1; transform: scaleX(1); } 80% { opacity: 1; } 94%, 100% { opacity: 0; } }
+.cortinilla div { position: relative; text-align: center; } .cortinilla.c-rapida div { animation: numeroK 2.6s ease both; }
+@keyframes numeroK { 0%, 24% { opacity: 0; transform: translateY(2vh); } 42% { opacity: 1; transform: none; } 80% { opacity: 1; } 94%, 100% { opacity: 0; } }
+.cortinilla h1 { font-size: 5.2em; text-shadow: 0 .06em 0 #0008; }
+.cortinilla p { font-size: 1.6em; color: var(--nieve); font-weight: 700; margin-top: .3em; }
+/* En la escalera la cortinilla es de plató, con suspense: la luz se cierra hacia el centro hasta dejarlo todo a oscuras (tapa del
+   todo al 34 %, antes de que se pinte la pregunta nueva), un momento a oscuras, un foco se enciende parpadeando sobre el número, y la
+   luz se vuelve a abrir desde el centro sobre la pregunta. El número no salta: aparece bajo el foco y se acerca despacio */
+@property --iris { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.cortinilla.c-escalera::after { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 50% 50%, transparent var(--iris), #010208 calc(var(--iris) + 14vmax)); animation: iris 4.4s both; }
+@keyframes iris { 0% { --iris: 70vmax; animation-timing-function: cubic-bezier(.5, 0, .85, .55); } 34%, 82% { --iris: -14vmax; animation-timing-function: cubic-bezier(.35, 0, .2, 1); } 100% { --iris: 70vmax; } }
+.cortinilla.c-escalera::before { content: ''; position: absolute; inset: 0; z-index: 2; clip-path: polygon(45% -2%, 55% -2%, 76% 100%, 24% 100%);
+  background: radial-gradient(28vw 26vh at 50% 50%, #ffe3a030, transparent 75%), linear-gradient(#fff4cf4d, #ffe3a012 80%, transparent); animation: foco 4.4s both; }
+@keyframes foco { 0%, 40% { opacity: 0; } 41.5% { opacity: .8; } 42.5% { opacity: .1; } 44.5%, 76% { opacity: 1; } 86%, 100% { opacity: 0; } }
+.cortinilla.c-escalera div { z-index: 3; animation: numeroFoco 4.4s ease both; }
+.cortinilla.c-escalera h1 { text-shadow: 0 0 .5em #ffe3a04d, 0 .06em 0 #0008; }
+@keyframes numeroFoco { 0%, 44% { opacity: 0; transform: scale(.97); } 54% { opacity: 1; } 76% { opacity: 1; transform: scale(1.01); } 86%, 100% { opacity: 0; transform: scale(1.01); } }
+.cortinilla.c-final::before, .cortinilla.c-final::after, .cortinilla.c-final div { animation-duration: 5.4s; }
+
+/* La escalera tiene su propio estilo: placas de cristal oscuro con filo dorado, en vez de los bloques de color de la ronda rápida */
+.mill .enun { padding: .7em 1.2em; border-radius: .5em; background: linear-gradient(180deg, #0f1a4ae6, #060b2ae6); border: .08em solid #f2c14e55; border-width: .1em 0;
+  box-shadow: 0 0 2.4em #2566d822, inset 0 0 1.6em #33448f44; }
+.mill .ops { gap: 4.2vh 2.6vw; }
+.mill .op { background: linear-gradient(180deg, #16235cee, #0a1238f2); border: .1em solid #f2c14e59; color: var(--nieve); border-radius: .45em; box-shadow: inset 0 0 1.4em #33448f66; }
+.mill .op b { background: none; color: var(--oro); border: .1em solid var(--oro); font-size: .62em; width: 1.85em; height: 1.85em; border-width: .09em; } /* la letra, más pequeña que la respuesta */
+.mill .op.leyendo { border-color: var(--oro-claro); box-shadow: inset 0 0 1.4em #33448f66, 0 0 1.4em #ffe3a044; }
+.mill .op.elegida { background: linear-gradient(180deg, #ffe3a0, var(--oro) 60%, #c9961f); color: #2a1c00; border-color: #fff4cf; }
+.mill .op.elegida b { color: #2a1c00; border-color: #2a1c00; }
+.mill .op.acierta { background: linear-gradient(180deg, #16a05c, #0d6b3b); color: #fff; border-color: #d4ffe8; }
+.mill .op.acierta b { color: #fff; border-color: #fff; }
+.mill .op.elegida.falla { background: linear-gradient(180deg, #c2414f, #6e1f2a); color: #fff; border-color: var(--mal); }
+.mill .op.elegida.falla b { color: #fff; border-color: #fff; }
+.mill .op.falla:not(.elegida) { opacity: .35; }
+.mill .votos i { background: linear-gradient(to top, #c9961f, var(--oro-claro)) !important; }
+.mill aside { opacity: .55; filter: saturate(.75); padding: 1em .8em; border-radius: .55em; background: linear-gradient(180deg, #0f1a4acc, #060b2acc); border: .08em solid #f2c14e40; box-shadow: inset 0 0 2em #33448f44; }
+.presenta .reglas { display: flex; justify-content: center; list-style: none; padding: 0; margin-top: 1em; font-size: .95em; color: var(--nieve); }
+.presenta .reglas li { display: grid; justify-items: center; align-content: start; gap: .4em; width: 14em; padding: 0 1.4em; text-align: center; line-height: 1.2; text-wrap: balance; }
+.presenta .reglas li + li { border-left: .06em solid #f2c14e4d; } /* tres reglas, cada una con su icono, en vez de una línea larga */
+.presenta .reglas .ico { width: 1.6em; height: 1.6em; color: var(--oro); } .presenta .reglas b { color: var(--oro); }
+
+/* El foco: oscurece todo menos un círculo (screen.js, cerco); al encenderse, el círculo se cierra */
+@property --cerco { syntax: '<length>'; inherits: false; initial-value: 2000px; }
+#cerco { position: fixed; inset: 0; z-index: 15; pointer-events: none; opacity: 0; --cerco: 2000px;
+  background: radial-gradient(var(--cerco) calc(var(--cerco) * .62) at var(--fx, 50%) var(--fy, 50%), transparent 55%, #01020ae6 100%);
+  transition: opacity 1s, --cerco 2.4s cubic-bezier(.3, 0, .2, 1); }
+#cerco.on { opacity: 1; --cerco: var(--radio, 400px); }
+/* Respuesta definitiva: lo demás se apaga y la elegida late */
+.mill.definitiva .op:not(.elegida) { opacity: .35; filter: saturate(.4); }
+.mill .op { transition: opacity .8s, filter .8s, background-color .4s, border-color .3s, transform .3s; }
+/* Las respuestas de la escalera: un hueco apagado con su letra hasta que se muestra, y al mostrarse se enciende en su sitio, con un
+   destello en el borde y el texto que entra un poco desde la izquierda. Nada salta ni cambia de tamaño */
+.mill .op.vacia, .mill .op.oculta { visibility: visible; opacity: .4; box-shadow: none; } .mill .op.vacia > span, .mill .op.oculta > span { visibility: hidden; }
+.mill .op.a-in { animation: enciende .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--retraso, 0s); }
+.mill .op.a-in:not(.quitada) > span { animation: entraTexto .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--retraso, 0s) + .08s); }
+@keyframes enciende { from { opacity: .4; box-shadow: none; } 35% { opacity: 1; border-color: var(--oro-claro); box-shadow: inset 0 0 1.4em #33448f66, 0 0 1.6em #ffe3a066; } }
+@keyframes entraTexto { from { opacity: 0; transform: translateX(-.7em); } }
+/* El resultado de la escalera: la luz vuelve y la elegida aguanta un momento en oro; luego se resuelve. Si acierta, se enciende en
+   verde con un destello; si falla, se pone roja y tiembla, y después se enciende en verde la buena. Los «guarda» mantienen el
+   aspecto de antes mientras esperan, porque un degradado no se puede fundir */
+.mill.resultado .pregunta.a-in .op.elegida { animation: guardaOro .7s, ganaMill 1.3s .7s cubic-bezier(.2, .8, .2, 1); }
+.mill.resultado .pregunta.a-in .op.elegida > b { animation: guardaOroB .7s; }
+.mill.resultado .pregunta.a-in .op.elegida.falla { animation: guardaOro .7s, tiembla .5s .7s both; }
+.mill.resultado .pregunta.a-in .op.acierta:not(.elegida) { animation: guardaAzul 1.6s, ganaMill 1.3s 1.6s cubic-bezier(.2, .8, .2, 1); }
+.mill.resultado .pregunta.a-in .op.acierta:not(.elegida) > b { animation: guardaAzulB 1.6s; }
+/* Ni la marca de la buena ni la frase de abajo se adelantan a lo que se enciende */
+.mill.resultado .pregunta.a-in .op.elegida > .ico { animation: aparece .4s .7s both; }
+.mill.resultado .pregunta.a-in .op.acierta:not(.elegida) > .ico { animation: aparece .4s 1.6s both; }
+.mill.resultado .pregunta.a-in .marcador { animation: aparece .6s 1.9s both; }
+.mill.resultado .pregunta.a-in:has(.op.elegida.acierta) .marcador { animation-delay: 1.1s; }
+@keyframes guardaOro { 0%, 100% { background: linear-gradient(180deg, #ffe3a0, var(--oro) 60%, #c9961f); color: #2a1c00; border-color: #fff4cf; } }
+@keyframes guardaOroB { 0%, 100% { color: #2a1c00; border-color: #2a1c00; } }
+@keyframes guardaAzul { 0%, 100% { background: linear-gradient(180deg, #16235cee, #0a1238f2); color: var(--nieve); border-color: #f2c14e59; opacity: .35; filter: saturate(.4); } }
+@keyframes guardaAzulB { 0%, 100% { color: var(--oro); border-color: var(--oro); } }
+@keyframes ganaMill { from { filter: brightness(1.8); } 30% { transform: scale(1.05); box-shadow: 0 0 2.4em #35c27acc; } }
+/* El concursante: su nombre entra despacio, a solas bajo el foco */
+.presenta.a-in .titulo.enorme { animation: sello 1.6s cubic-bezier(.3, 1.4, .5, 1) .9s both; }
+.presenta.a-in .antes, .presenta.a-in .bombillas, .presenta.a-in .reglas { animation: aparece 1s 2.2s both; }
+/* El 50 %: cada respuesta que se va se ilumina un instante y se apaga */
+.op.quitada.a-in { animation: tacha 2s ease-in-out both; animation-delay: var(--retraso, 0s); }
+@keyframes tacha { 0% { opacity: 1; } 10% { opacity: 1; filter: brightness(2.2); transform: scale(1.03); } 30% { opacity: 1; filter: none; transform: scale(1); } 100% { opacity: .16; } }
+.op.quitada span { text-decoration: line-through; text-decoration-thickness: .08em; }
+.op.quitada.a-in > span { animation: raya .3s both; animation-delay: calc(var(--retraso, 0s) + .15s); } /* cada una se tacha en su turno */
+@keyframes raya { from { text-decoration-color: transparent; } }
+/* La ayuda: la respuesta que propone se marca */
+.mill .op.opina { border-color: var(--oro-claro); box-shadow: inset 0 0 1.4em #33448f66, 0 0 1.4em #ffe3a066; }
+.mill .marcador .a-in { animation: salta .6s cubic-bezier(.3, 1.5, .5, 1) both; }
+/* La pregunta 10: más oscuro, con un tono rojizo, y su propia cortinilla */
+#fondo .f-escalera::after { content: ''; position: absolute; inset: 0; background: url(art/ladder-final.webp) center / cover no-repeat, radial-gradient(90% 70% at 50% 100%, #7a1b3166, transparent 70%), #000a; opacity: 0; transition: opacity 2s; }
+[data-final=si] #fondo .f-escalera::after { opacity: 1; }
+[data-final=si] .mill .enun { border-color: #ff6b7880; box-shadow: 0 0 2.4em #c9334533, inset 0 0 1.6em #7a1b3144; }
+.cortinilla.c-final::before { background: radial-gradient(28vw 26vh at 50% 50%, #ff8a7a2e, transparent 75%), linear-gradient(#ffd6c84d, #c8304012 80%, transparent); }
+.cortinilla.c-final h1 { font-size: 4.6em; }
+
+/* Móviles: lo nuevo entra al cambiar de momento (phone.js, cambia) */
+.movil .cuerpo.cambia > * { animation: aparece .45s cubic-bezier(.2, .8, .2, 1) both; }
+.movil .cuerpo.cambia > :nth-child(2) { animation-delay: .06s; } .movil .cuerpo.cambia > :nth-child(3) { animation-delay: .12s; } .movil .cuerpo.cambia > :nth-child(4) { animation-delay: .18s; }
+.movil .cuerpo.cambia .ops .op { animation: salta .4s cubic-bezier(.3, 1.5, .5, 1) both; }
+.movil .cuerpo.cambia .ops .op:nth-child(2) { animation-delay: .05s; } .movil .cuerpo.cambia .ops .op:nth-child(3) { animation-delay: .1s; } .movil .cuerpo.cambia .ops .op:nth-child(4) { animation-delay: .15s; }
+.movil .cuerpo.cambia .titulo.bien { animation: bote .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+.movil .cuerpo.cambia .titulo.mal { animation: tiembla .5s both; }
+.movil .cuerpo.cambia .pulso { animation: sello .7s .2s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes bote { from { opacity: 0; transform: scale(.3); } }
+.movil .op { transition: transform .15s, opacity .3s; } .movil .op:active:not(:disabled) { transform: scale(.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bombillas i { animation: none; }
+  .a-in, .a-in *, .cambia *, #fondo *, .escalera .ahora, .reloj.fin, .definitiva .op.elegida, .quien, .peana, .escalera li.gana, .op.quitada { animation: none !important; }
+  .escalera .ahora::before, .escalera li:has(+ li.ahora), .definitiva .op.elegida::after { animation: none !important; }
+  #cerco { transition: opacity 1s; }
+  .cortinilla i { display: none; } .cortinilla { background: var(--telon); animation: calmaTapa var(--dura, 2.6s) ease both; } .cortinilla div, .cortinilla.c-rapida div, .cortinilla::before { animation: none; } .cortinilla::after { display: none; }
+  /* Sin movimiento no quiere decir más deprisa: cada momento dura lo mismo, y lo que se movía aparece o se va fundiéndose, a su hora.
+     La cortinilla es una tarjeta quieta que se funde (tapa del todo al 15 %: screen.js); el foco de quien concursa aparece despacio;
+     en el resultado de la escalera la elegida aguanta en oro como siempre; el 50 % apaga una y luego la otra; y el cierre funde al
+     ganador, luego el trofeo y luego la frase */
+  .presenta.a-in .titulo.enorme { animation: calmaEntra 1s .9s both !important; }
+  .presenta.a-in :is(.antes, .bombillas, .reglas, .hechos) { animation: calmaEntra 1s 2.2s both !important; }
+  .mill.resultado .pregunta.a-in .op.elegida { animation: guardaOro .7s !important; }
+  .mill.resultado .pregunta.a-in .op.elegida > b { animation: guardaOroB .7s !important; }
+  .mill.resultado .pregunta.a-in .op.acierta:not(.elegida) { animation: guardaAzul 1.6s !important; }
+  .mill.resultado .pregunta.a-in .op.acierta:not(.elegida) > b { animation: guardaAzulB 1.6s !important; }
+  .mill.resultado .pregunta.a-in .op.elegida > .ico { animation: calmaEntra .4s .7s both !important; }
+  .mill.resultado .pregunta.a-in .op.acierta:not(.elegida) > .ico { animation: calmaEntra .4s 1.6s both !important; }
+  .mill.resultado .pregunta.a-in .marcador { animation: calmaEntra .6s 1.9s both !important; }
+  .pc .op.a-in:not(.quitada) { animation: calmaOp .6s ease both !important; animation-delay: var(--retraso, 0s) !important; }
+  .op.quitada.a-in { animation: calmaTacha 2s ease both !important; animation-delay: var(--retraso, 0s) !important; }
+  .op.quitada.a-in > span { animation: raya .3s both !important; animation-delay: calc(var(--retraso, 0s) + .15s) !important; }
+  .cierre .copa { animation: calmaEntra 1.8s 1.1s both; }
+  .recuerdo.a-in { animation: fundido .9s ease both !important; } .sonando.suena .barras i { animation: none; height: 70%; }
+}
+/* «Calma», desde «Más» en el móvil del anfitrión: lo mismo que pide un sistema sin movimientos, para quien se marea en la tele */
+.calma .bombillas i { animation: none; }
+.calma .a-in, .calma .a-in *, .calma .cambia *, .calma #fondo *, .calma .escalera .ahora, .calma .reloj.fin, .calma .definitiva .op.elegida, .calma .quien, .calma .peana, .calma .escalera li.gana, .calma .op.quitada { animation: none !important; }
+.calma .escalera .ahora::before, .calma .escalera li:has(+ li.ahora), .calma .definitiva .op.elegida::after { animation: none !important; }
+.calma #cerco { transition: opacity 1s; }
+.calma .cortinilla i { display: none; } .calma .cortinilla { background: var(--telon); animation: calmaTapa var(--dura, 2.6s) ease both; } .calma .cortinilla div, .calma .cortinilla::before { animation: none; } .calma .cortinilla::after { display: none; }
+/* Sin movimiento no quiere decir más deprisa: cada momento dura lo mismo, y lo que se movía aparece o se va fundiéndose, a su hora.
+   La cortinilla es una tarjeta quieta que se funde (tapa del todo al 15 %: screen.js); el foco de quien concursa aparece despacio;
+   en el resultado de la escalera la elegida aguanta en oro como siempre; el 50 % apaga una y luego la otra; y el cierre funde al
+   ganador, luego el trofeo y luego la frase */
+.calma .presenta.a-in .titulo.enorme { animation: calmaEntra 1s .9s both !important; }
+.calma .presenta.a-in :is(.antes, .bombillas, .reglas, .hechos) { animation: calmaEntra 1s 2.2s both !important; }
+.calma .mill.resultado .pregunta.a-in .op.elegida { animation: guardaOro .7s !important; }
+.calma .mill.resultado .pregunta.a-in .op.elegida > b { animation: guardaOroB .7s !important; }
+.calma .mill.resultado .pregunta.a-in .op.acierta:not(.elegida) { animation: guardaAzul 1.6s !important; }
+.calma .mill.resultado .pregunta.a-in .op.acierta:not(.elegida) > b { animation: guardaAzulB 1.6s !important; }
+.calma .mill.resultado .pregunta.a-in .op.elegida > .ico { animation: calmaEntra .4s .7s both !important; }
+.calma .mill.resultado .pregunta.a-in .op.acierta:not(.elegida) > .ico { animation: calmaEntra .4s 1.6s both !important; }
+.calma .mill.resultado .pregunta.a-in .marcador { animation: calmaEntra .6s 1.9s both !important; }
+.calma .op.a-in:not(.quitada) { animation: calmaOp .6s ease both !important; animation-delay: var(--retraso, 0s) !important; }
+.calma .op.quitada.a-in { animation: calmaTacha 2s ease both !important; animation-delay: var(--retraso, 0s) !important; }
+.calma .op.quitada.a-in > span { animation: raya .3s both !important; animation-delay: calc(var(--retraso, 0s) + .15s) !important; }
+.calma .cierre .copa { animation: calmaEntra 1.8s 1.1s both; }
+.calma .recuerdo.a-in { animation: fundido .9s ease both !important; } .calma .sonando.suena .barras i { animation: none; height: 70%; }
+
