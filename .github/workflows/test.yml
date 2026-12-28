@@ -1,0 +1,59 @@
+name: Test
+
+# The quiz itself, on every pull request: a whole night, and the image it is played with. There is no family data here, so the
+# night is played with the general questions.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  night:
+    name: Night test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: ./scripts/run.sh test
+
+  image:
+    name: Image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: docker compose config --quiet
+      - run: docker build -t family-quiz .
+      # As docker-compose.yml runs it: not as root, and with a data/ of its own
+      - name: The image starts, and serves each port its own page
+        run: |
+          mkdir -p data
+          docker run -d --name quiz --user "$(id -u):$(id -g)" -e SCREEN_HOST=0.0.0.0 -p 127.0.0.1:8090:8090 -p 127.0.0.1:8091:8091 -v "$PWD/data:/app/data" family-quiz
+          curl -sf --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:8091/healthz
+          curl -sf http://127.0.0.1:8091/ | grep -q screen.js
+          curl -sf http://127.0.0.1:8090/ | grep -q phone.js
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/screen.html)" = 404
+      - if: failure()
+        run: docker logs quiz
+
+  dependencies:
+    name: Dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26
+      - run: npm audit --audit-level=high

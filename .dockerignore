@@ -6,6 +6,7 @@ node_modules/
 .vscode/
 .idea/
 .claude/
+.github/
 tests/
 TODO.md
 uncommitted/

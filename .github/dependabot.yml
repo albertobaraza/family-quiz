@@ -1,0 +1,24 @@
+version: 2
+
+# One pull request a week for the workflow actions, the npm packages and the base images. sherpa-onnx is not among them: it is
+# pinned in docker/voice.Dockerfile, which says why.
+multi-ecosystem-groups:
+  weekly:
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    multi-ecosystem-group: weekly
+    patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    multi-ecosystem-group: weekly
+    patterns: ["*"]
+  - package-ecosystem: docker
+    directories: ["/", "/docker"]
+    multi-ecosystem-group: weekly
+    patterns: ["*"]
