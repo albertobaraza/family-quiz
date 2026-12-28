@@ -5,8 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repo is
 
 A quiz for family nights at home: a Node server, plain HTML/CSS/JS pages with no build step, and SQLite, in containers, on the
-home wifi. It is not deployed anywhere, and this repo is public. The interface, the questions and the code's identifiers are in Spanish; the docs and the
-scripts are in English.
+home wifi. It is not deployed anywhere, and this repo is public. The interface, the questions and the code's identifiers are in Spanish, and so are
+the README and its images, which are for who plays; the other docs and the scripts are in English.
 
 ## Setup
 

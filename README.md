@@ -1,62 +1,61 @@
 <p align="center">
-  <img src="docs/images/hero.webp" alt="Family Quiz: a question on the television, the host's phone on the left and a player's phone on the right" width="100%">
+  <img src="docs/images/hero.webp" alt="Family Quiz: una pregunta en la tele, el móvil del anfitrión a la izquierda y el de una jugadora a la derecha" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/albertobaraza/family-quiz/actions/workflows/test.yml"><img src="https://github.com/albertobaraza/family-quiz/actions/workflows/test.yml/badge.svg?branch=main" alt="Night test"></a>
-  <a href="https://github.com/albertobaraza/family-quiz/releases"><img src="https://img.shields.io/github/v/release/albertobaraza/family-quiz?label=release&color=f2c14e" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/runs%20on-Docker-2563d9" alt="Runs on Docker">
-  <img src="https://img.shields.io/badge/game%20language-Spanish-c93445" alt="The game is in Spanish">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8d9db5" alt="MIT license"></a>
+  <a href="https://github.com/albertobaraza/family-quiz/actions/workflows/test.yml"><img src="https://github.com/albertobaraza/family-quiz/actions/workflows/test.yml/badge.svg?branch=main" alt="Pruebas"></a>
+  <a href="https://github.com/albertobaraza/family-quiz/releases"><img src="https://img.shields.io/github/v/release/albertobaraza/family-quiz?label=versi%C3%B3n&color=f2c14e" alt="Última versión"></a>
+  <img src="https://img.shields.io/badge/funciona%20con-Docker-2563d9" alt="Funciona con Docker">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-8d9db5" alt="Licencia MIT"></a>
 </p>
 
-**Turn the living room into a TV quiz show.** The PC puts the game on the television, everyone scans a QR and answers from
-their phone. No app to install, no accounts, and it all stays on your home wifi.
+**Convierte el salón en un concurso de la tele.** El PC pone el juego en la televisión, cada uno escanea un QR y responde desde su
+móvil. Sin instalar ninguna aplicación, sin cuentas y sin salir de la wifi de casa.
 
-[**Quick start**](#quick-start) · [Playing](docs/PLAYING.md) · [Your own questions](docs/QUESTIONS.md) · [Contributing](CONTRIBUTING.md)
+[**Empezar a jugar**](#empezar-a-jugar) · [Guía de juego](docs/PLAYING.md) · [Tus propias preguntas](docs/QUESTIONS.md) · [Contribuir](CONTRIBUTING.md)
 
-## A night in two rounds
+## Una noche en dos rondas
 
-**First, everyone against everyone.** Scan, pick your name and answer before the time runs out. The podium decides who goes on.
+**Primero, todos contra todos.** Escanea, elige tu nombre y responde antes de que se acabe el tiempo. El podio decide quién sigue.
 
-| The waiting room | The podium |
+| La sala de espera | El podio |
 | :---: | :---: |
-| <img src="docs/images/waiting-room.webp" alt="The waiting room on the TV: a QR, a code and the players who are in"> | <img src="docs/images/podium.webp" alt="The podium, with the three best players and everyone's points"> |
+| <img src="docs/images/waiting-room.webp" alt="La sala de espera en la tele: un QR, un código y los jugadores que ya han entrado"> | <img src="docs/images/podium.webp" alt="El podio, con los tres mejores y los puntos de todos"> |
 
-**Then, the hot seat.** The three best climb a ladder of ten questions, one at a time, with three lifelines. One miss and it is over.
-The rest are the audience, and vote from their phones when asked for help.
+**Después, a solas ante la pregunta.** Los tres mejores suben, de uno en uno, una escalera de diez preguntas con tres comodines. Al
+primer fallo, se acaba. Los demás son el público, y votan desde el móvil cuando les piden ayuda.
 
-| The ladder | The winner |
+| La escalera | El ganador |
 | :---: | :---: |
-| <img src="docs/images/ladder.webp" alt="A ladder question on the TV, with the audience's vote below the answers"> | <img src="docs/images/winner.webp" alt="The winner's name in lights, with the prize"> |
+| <img src="docs/images/ladder.webp" alt="Una pregunta de la escalera en la tele, con el voto del público bajo las respuestas"> | <img src="docs/images/winner.webp" alt="El nombre de la ganadora entre luces, con el premio"> |
 
-You can also play either round on its own.
+También se puede jugar solo una de las dos rondas.
 
-## Every phone has a part
+## Cada móvil tiene su papel
 
 <p align="center">
-  <img src="docs/images/phones.webp" alt="Four phones: picking a name, answering, voting to help a contestant, and hosting the game" width="100%">
+  <img src="docs/images/phones.webp" alt="Cuatro móviles: elegir el nombre, responder, votar para ayudar a una concursante y presentar el concurso" width="100%">
 </p>
 
-One phone can be the **host**: it reads the questions, reveals the answers and runs the whole show with a swipe. With nobody to host,
-a [voice-over](docs/QUESTIONS.md#reviewing-and-adding-questions) can do it, once you have made its audio with `./scripts/run.sh voice`.
+Un móvil puede ser el del **anfitrión**: lee las preguntas, descubre las respuestas y lleva todo el concurso deslizando el dedo. Si
+nadie quiere presentar, puede hacerlo una [voz en off](docs/QUESTIONS.md#reviewing-and-adding-questions), después de crear sus audios con `./scripts/run.sh voice`.
 
-## Make it about your family
+## Hazlo de tu familia
 
-<img src="docs/images/photo-question.webp" alt="A question with a photo on the TV" width="440" align="right">
+<img src="docs/images/photo-question.webp" alt="Una pregunta con foto en la tele" width="440" align="right">
 
-It comes with 120 general questions, from the 60s to the 2010s. The best ones are yours: add questions with **photos, videos and
-songs**, and show the memory behind each answer.
+Trae 120 preguntas generales, de los años 60 a los 2010. Las mejores son las tuyas: añade preguntas con **fotos, vídeos y
+canciones**, y enseña el recuerdo que hay detrás de cada respuesta.
 
-Your questions and photos live in a folder that git ignores, and are only ever served inside your home.
+Tus preguntas y tus fotos están en una carpeta que git ignora, y solo se ven dentro de casa.
 
-[How to add your own questions →](docs/QUESTIONS.md)
+[Cómo añadir tus preguntas →](docs/QUESTIONS.md)
 
 <br clear="both">
 
-## Quick start
+## Empezar a jugar
 
-You need a PC with [Docker](https://docs.docker.com/get-docker/) and Bash, connected to the TV, and phones on the same wifi.
+Necesitas un PC con [Docker](https://docs.docker.com/get-docker/) y Bash, conectado a la tele, y los móviles en la misma wifi.
 
 ```bash
 git clone https://github.com/albertobaraza/family-quiz.git
@@ -65,25 +64,27 @@ bash scripts/setup.sh
 ./scripts/run.sh prod
 ```
 
-1. The game opens at <http://localhost:8091>. Put it on the TV, in full screen (F).
-2. Optional: open «Anfitrión», at the top right, and scan its QR with the host's phone.
-3. Press «Crear la sala».
-4. Everyone scans the QR, and the show begins.
+1. El juego se abre en <http://localhost:8091>. Ponlo en la tele, a pantalla completa (F).
+2. Si alguien va a presentar, abre «Anfitrión», arriba a la derecha, y escanea su QR con ese móvil.
+3. Pulsa «Crear la sala».
+4. Todos escanean el QR y empieza el concurso.
 
-The first start needs internet, to build the image. After that, a game does not. If a phone cannot get in or the PC restarts in the middle of a
-game, see [If something goes wrong](docs/PLAYING.md#if-something-goes-wrong).
+La primera vez hace falta internet, para preparar la imagen de Docker. Después, para jugar, ya no. Si un móvil no entra o el PC se
+reinicia a mitad de la partida, mira [qué hacer si algo falla](docs/PLAYING.md#if-something-goes-wrong).
 
-## Learn more
+## Más información
 
-| | |
+Estas guías están en inglés.
+
+| Guía | Qué cuenta |
 | --- | --- |
-| [Playing](docs/PLAYING.md) | The host, the keys, a night without surprises, and how it works inside |
-| [Questions](docs/QUESTIONS.md) | Your own questions, photos, songs and voice-over, and how to review them |
-| [Contributing](CONTRIBUTING.md) | The tests, the git hooks and the releases |
-| [Changelog](CHANGELOG.md) | What is new in each version |
+| [Playing](docs/PLAYING.md) | El anfitrión, las teclas, una noche sin sorpresas y cómo funciona por dentro |
+| [Questions](docs/QUESTIONS.md) | Tus preguntas, fotos, canciones y voz en off, y cómo revisarlas |
+| [Contributing](CONTRIBUTING.md) | Las pruebas, los hooks de git y las versiones |
+| [Changelog](CHANGELOG.md) | Las novedades de cada versión |
 
-The people in the screenshots are invented.
+Las personas de las capturas son inventadas.
 
-## Licence
+## Licencia
 
-[MIT](LICENSE). The two fonts in `public/fonts/`, Bricolage Grotesque and Limelight, have their own, the SIL Open Font License, next to them.
+[MIT](LICENSE). Las dos fuentes de `public/fonts/`, Bricolage Grotesque y Limelight, tienen la suya, la SIL Open Font License, junto a ellas.
