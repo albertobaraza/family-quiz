@@ -2,6 +2,10 @@
 
 ## [1.1.1] - 2026-12-28
 
+### Added
+
+- The MIT licence, and next to the two fonts, theirs.
+
 ### Changed
 
 - How the voice-over says the words of the family's questions is read from `data/pronunciation.json`, on top of
