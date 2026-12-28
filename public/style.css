@@ -661,4 +661,3 @@ button:disabled { cursor: default; opacity: .45; }
 .calma .op.quitada.a-in > span { animation: raya .3s both !important; animation-delay: calc(var(--retraso, 0s) + .15s) !important; }
 .calma .cierre .copa { animation: calmaEntra 1.8s 1.1s both; }
 .calma .recuerdo.a-in { animation: fundido .9s ease both !important; } .calma .sonando.suena .barras i { animation: none; height: 70%; }
-
