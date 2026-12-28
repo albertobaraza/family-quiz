@@ -1,0 +1,14 @@
+{
+  "familiar": {
+    "podio": ["Se nota que en esta familia escuchas de verdad", "Eres la memoria de la familia", "Conoces a los tuyos como nadie"],
+    "media": ["Vas por buen camino: otra sobremesa más y subes al podio", "Conoces bien a los tuyos, y aún te quedan historias por descubrir", "Te sabes media familia; la otra media te espera en el postre",
+      "Una sobremesa larga con (persona) y el año que viene ganas", "Ni el primero ni el último: el sitio perfecto para seguir preguntando", "Con dos anécdotas más estabas en el podio"],
+    "final": ["Te va a tocar escuchar más historias de los abuelos", "Te has ganado una tarde entera con (persona)", "Esta noche te sientas al lado de (persona), que tiene mucho que contarte", "Lo mejor de no sabérselo todo es que te lo tienen que contar",
+      "Tienes la suerte de que aún te quedan muchas historias por oír", "El año que viene, revancha: tienes doce meses para preguntar"]
+  },
+  "general": {
+    "podio": ["Has vivido seis décadas en una noche", "Tienes una memoria de concurso", "Contigo da gusto ver la tele"],
+    "media": ["Dominas unas décadas y otras te las sabes de oídas", "Buen papel: te ha faltado una década", "Vas bien, pero repasa los discos de casa", "Ni el primero ni el último: el sitio perfecto para la revancha"],
+    "final": ["Hoy has descubierto seis décadas nuevas", "Hay canciones que te están esperando", "Lo mejor de no sabérselo todo es que te lo tienen que contar", "El año que viene, revancha"]
+  }
+}
