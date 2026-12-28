@@ -1,0 +1,66 @@
+# Everything runs containerized, through ./scripts/run.sh. `app-prod` is the image the quiz is played with. `app-dev` is the same
+# server as you work on it: the repo bind-mounted, restarting when its code changes. `voice` is a one-off that makes the
+# voice-over's audio files.
+#
+# Two ports, for two kinds of visitor. SCREEN_PORT, on the loopback address only like every port of the other projects, is the
+# television's page: it runs the game and shows the family's photos. PHONE_PORT is the one port published to the network, because
+# the phones on the home wifi have to reach it, and it serves nothing but the phones' page (server/index.js), or in a review, to
+# whoever has the key, the questions (server/review.js).
+#
+# What a container takes from the environment is named here and nothing else reaches it. ./scripts/run.sh sets LAN_IP (what the QR
+# points at) and HOST_UID/HOST_GID (so that what is written in data/ is yours); .env can set the ports and LAN_IP.
+x-app: &app
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  # Node as process 1 behind a small init, which passes the signals on.
+  init: true
+  environment:
+    LAN_IP: ${LAN_IP:-}
+    PHONE_PORT: ${PHONE_PORT:-8090}
+    SCREEN_PORT: ${SCREEN_PORT:-8091}
+    # Inside the container only: what publishes the port to this machine alone is the 127.0.0.1 below.
+    SCREEN_HOST: 0.0.0.0
+  ports:
+    - "${PHONE_PORT:-8090}:${PHONE_PORT:-8090}"
+    - "127.0.0.1:${SCREEN_PORT:-8091}:${SCREEN_PORT:-8091}"
+
+services:
+  app-dev:
+    <<: *app
+    build:
+      context: .
+      dockerfile: docker/dev.Dockerfile
+    image: family-quiz-dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  app-prod:
+    <<: *app
+    build: .
+    image: family-quiz
+    restart: unless-stopped # if the program ever stops on the night, it comes back with the game where it was; Ctrl+C still stops it
+    volumes:
+      - ./data:/app/data
+
+  # The questions to read and correct before a night, http://localhost:8091, with nothing of the game in sight. It writes the two
+  # CSV files. The phones that review come in by the same port as the players', and need the key in the QR the PC shows.
+  app-review:
+    <<: *app
+    build: .
+    image: family-quiz
+    command: ["node", "server/review.js"]
+    volumes:
+      - ./data:/app/data
+      - ./content:/app/content
+
+  voice:
+    profiles: ["voice"]
+    build:
+      context: .
+      dockerfile: docker/voice.Dockerfile
+    image: family-quiz-voice
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    # It needs nothing from outside: the voice is in the image.
+    network_mode: none
+    volumes:
+      - ./data/voice:/voice

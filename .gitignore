@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# The family's: questions, names, photos, voice-over and saved games. Never committed, and never in the image (.dockerignore).
+/data/
+
+# Logs
+*.log
+
+# Local environment and overrides
+.env
+.env.*
+*.local
+*.local.*
+
+# Keys and credentials that must never be committed
+*.pem
+*.key
+*.p12
+*.pfx
+*-key.json
+*credentials*.json
+service-account*.json
+
+# Claude Code: local settings
+.claude/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+uncommitted/
+
+# Local backlog, not meant to be shared or reviewed; see the `todo` skill.
+/TODO.md
