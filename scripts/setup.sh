@@ -28,9 +28,11 @@ elif [ ! -f .pre-commit-config.yaml ]; then
     echo "  [!!] No .pre-commit-config.yaml: git hooks skipped." >&2
 elif command -v pre-commit &> /dev/null; then
     pre-commit install --install-hooks
+    # A new branch must never track origin/main: a later plain `git push` would land on main
+    git config branch.autoSetupMerge false
     echo "  [ok] Pre-commit hooks installed (see .pre-commit-config.yaml)"
 else
-    echo "  [!!] pre-commit not found; only needed for the git hooks. Install it (pipx install pre-commit), then run this script again." >&2
+    echo "  [!!] pre-commit not found, so nothing here stops the family's data from being committed. Install it (pipx install pre-commit), then run this script again." >&2
 fi
 
 echo ""
