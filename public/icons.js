@@ -25,6 +25,7 @@ const D = {
   trofeo: '<path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 21h8M9.5 18h5"/>',
   corona: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
   sinred: '<path d="M2 2l20 20M8.5 16.5a5 5 0 017 0M5 12.9a10 10 0 015.2-2.7M19 12.9a10 10 0 00-2-1.4M2 8.8a15 15 0 014.2-2.5M22 8.8A15 15 0 0010.7 5"/><circle cx="12" cy="20" r="1" fill="currentColor"/>',
+  wifi: '<path d="M2 8.5a15 15 0 0 1 20 0M5.5 12.3a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><path d="M12 19.8h.01"/>',
   bandera: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
   publico: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
   llamada: '<path d="M5 3.5h3.5l2 5-2.5 1.5a11 11 0 005 5l1.5-2.5 5 2V18a2 2 0 01-2 2A16 16 0 013 5.5a2 2 0 012-2z"/>',

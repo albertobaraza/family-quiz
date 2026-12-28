@@ -5,6 +5,7 @@
 ### Added
 
 - The MIT licence, and next to the two fonts, theirs.
+- Beside each QR on the TV, the host's and the players', a reminder that the phone must be on the same wifi as the PC.
 
 ### Changed
 

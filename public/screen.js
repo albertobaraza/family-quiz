@@ -231,6 +231,7 @@ function appAnf() {
     <div class="anf-txt"><h2 class="titulo">Anfitrión</h2>
     <p class="como">Quien lleva la partida escanea este código con la cámara de su móvil</p>
     <p class="nota">Ábrelo en el navegador de siempre, no en una pestaña privada</p>
+    ${mismaWifi()}
     <p class="estado-anf ${a.conectado ? 'si' : ''}">${punto}${a.conectado ? 'Conectado' : 'Esperando al móvil…'}</p></div></div>
     <div class="pie-app"><label class="vozoff${voz ? ' si' : ''}"><input type="checkbox" name="appVoz"${voz ? ' checked' : ''}><span class="llave"></span>
     <span><b>Voz en off</b><small>Sin anfitrión: la tele lee y pasa sola</small></span></label>
@@ -251,9 +252,11 @@ const inicio = (p = previos()) => `<form class="inicio"><div class="cartel">${lu
   ${v.bancos.familiar ? seg('banco', 'Preguntas', [['familiar', `De la familia (${v.bancos.familiar})`, 'casa'], ['general', `De los 60 a los 2010 (${v.bancos.general})`, 'tele']], p.banco || 'familiar') : ''}
   <fieldset><legend>Premio</legend><input type="text" name="premio" maxlength="80" placeholder="Una caja de bombones" value="${esc(p.premio || '')}"></fieldset>
   ${v.avisos?.length ? `<details class="notas"><summary>Avisos de las preguntas (${v.avisos.length})</summary>${v.avisos.map(a => `<p>${esc(a)}</p>`).join('')}</details>` : ''}<button type="button" class="oro" data-cierra>${ico('check')} Listo</button></div></details></div></form>`;
+// Junto a cada QR que se escanea: un móvil con datos, o en otra red, no llega a este PC
+const mismaWifi = () => `<p class="wifi">${ico('wifi')} Con el móvil en la misma wifi que este PC</p>`;
 // Cada nombre, con un punto verde si su móvil está conectado y una estrella si va a concursar
 const gente = () => `<div class="gente">${v.gente.map(g => `<button data-gente="${g.id}" class="${g.conectado ? '' : 'no'} ${g.elegido ? 'si' : ''}"${A('persona:' + g.id)}><i class="punto ${g.conectado ? 'si' : ''}"></i>${esc(g.nombre)}${g.elegido ? ico('estrella') : ''}</button>`).join('')}</div>`;
-const sala = () => `<div class="sala"${A('sala')}><img src="/qr?c=${v.codigo}&w=${encodeURIComponent(v.web)}" alt="Código QR para entrar"><div class="opc"><h1 class="titulo grande">Escanea y entra</h1><p>o escribe <b>${esc(v.web.replace('http://', ''))}</b> y este código</p><div class="codigo">${v.codigo}</div>
+const sala = () => `<div class="sala"${A('sala')}><img src="/qr?c=${v.codigo}&w=${encodeURIComponent(v.web)}" alt="Código QR para entrar"><div class="opc"><h1 class="titulo grande">Escanea y entra</h1><p>o escribe <b>${esc(v.web.replace('http://', ''))}</b> y este código</p><div class="codigo">${v.codigo}</div>${mismaWifi()}
   <p class="cuantos">${v.gente.length ? `${ico('personas')} <b>${v.gente.length}</b>` : `${ico('espera')} Esperando a la familia`}</p>${gente()}${v.parte === 'millonario' ? `<p class="pista">${ico('estrella')} Pulsa un nombre para que concurse</p>` : ''}${v.modo === 'persona' && !v.anf.conectado ? `<button class="pista" data-orden="pres">${ico('movil')} Anfitrión <kbd>M</kbd></button>` : ''}</div></div>`;
 function opciones() {
   const q = v.q, escalera = v.parte === 'millonario' && !q.desempate;
@@ -417,7 +420,7 @@ function pinta() {
   // (en pausa, la pausa manda: si no, tras recargar la tele en pausa solo se vería el aviso pequeño y no la pausa)
   const chica = v.fase !== 'inicio' && !v.pausa && !navigator.userActivation?.hasBeenActive;
   if (chica) c = `<button class="oro" data-orden="seguir">${ico('play')} Continuar la partida</button>`;
-  else if (verPres) c = `<h1 class="titulo grande">${ico('movil')} Anfitrión</h1><img src="/qr?pres&c=${v.anf.codigo}&w=${encodeURIComponent(v.web)}" alt="Código QR del anfitrión"><p class="estado"><i class="punto ${v.anf.conectado ? 'si' : ''}"></i>${v.anf.conectado ? 'Conectado' : 'Solo quien lleve la partida'}</p><button class="oro" data-orden="pres">${ico('x')} Ocultar <kbd>M</kbd></button>`;
+  else if (verPres) c = `<h1 class="titulo grande">${ico('movil')} Anfitrión</h1><img src="/qr?pres&c=${v.anf.codigo}&w=${encodeURIComponent(v.web)}" alt="Código QR del anfitrión"><p class="estado"><i class="punto ${v.anf.conectado ? 'si' : ''}"></i>${v.anf.conectado ? 'Conectado' : 'Solo quien lleve la partida'}</p>${mismaWifi()}<button class="oro" data-orden="pres">${ico('x')} Ocultar <kbd>M</kbd></button>`;
   else if (v.pausa) c = `<h1 class="titulo enorme">${ico('pausa')} Pausa</h1><button class="oro" data-orden="pausar">${ico('play')} Continuar <kbd>P</kbd></button>`;
   pon(tapa, c); tapa.hidden = !c; tapa.classList.toggle('chica', chica);
 }

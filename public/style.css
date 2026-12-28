@@ -95,6 +95,8 @@ button:disabled { cursor: default; opacity: .45; }
 .notas { font-size: .55em; color: var(--tenue); max-height: 14vh; overflow: auto; }
 .sala { display: grid; grid-template-columns: auto 1fr; gap: 5vw; align-items: center; }
 .sala img { width: 48vh; border-radius: 18px; display: block; }
+/* Junto a cada QR: que el móvil esté en la misma wifi */
+.wifi { display: flex; align-items: center; gap: .45em; margin: 0; color: var(--nieve); font-size: .8em; line-height: 1.35; } .wifi .ico { flex: none; color: var(--oro); } .tapa .wifi { justify-content: center; }
 .codigo { font-size: 3.6em; font-weight: 800; letter-spacing: .1em; color: var(--oro); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .gente { display: flex; flex-wrap: wrap; gap: .5em; }
 .gente button { background: var(--panel); border: 2px solid var(--linea); border-radius: 99px; padding: .3em .9em; }
