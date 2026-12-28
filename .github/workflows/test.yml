@@ -1,15 +1,17 @@
 name: Test
 
-# The quiz itself, on every pull request: a whole night, and the image it is played with. There is no family data here, so the
-# night is played with the general questions.
+# The quiz itself, on every pull request, and on main for the README's badge: a whole night, and the image it is played with. There
+# is no family data here, so the night is played with the general questions.
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: test-${{ github.event.pull_request.number }}
+  group: test-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
