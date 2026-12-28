@@ -1,115 +1,88 @@
-# family-quiz
+<p align="center">
+  <img src="docs/images/hero.webp" alt="Family Quiz: a question on the television, the host's phone on the left and a player's phone on the right" width="100%">
+</p>
 
-## Purpose
+<p align="center">
+  <a href="https://github.com/albertobaraza/family-quiz/actions/workflows/test.yml"><img src="https://github.com/albertobaraza/family-quiz/actions/workflows/test.yml/badge.svg?branch=main" alt="Night test"></a>
+  <a href="https://github.com/albertobaraza/family-quiz/releases"><img src="https://img.shields.io/github/v/release/albertobaraza/family-quiz?label=release&color=f2c14e" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/runs%20on-Docker-2563d9" alt="Runs on Docker">
+  <img src="https://img.shields.io/badge/game%20language-Spanish-c93445" alt="The game is in Spanish">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8d9db5" alt="MIT license"></a>
+</p>
 
-A quiz for family nights at home: the PC shows the game on the television and everyone answers from their phone. It runs on the
-home wifi alone, with no accounts, and no internet once the images are built.
+**Turn the living room into a TV quiz show.** The PC puts the game on the television, everyone scans a QR and answers from
+their phone. No app to install, no accounts, and it all stays on your home wifi.
 
-## How it works
+[**Quick start**](#quick-start) · [Playing](docs/PLAYING.md) · [Your own questions](docs/QUESTIONS.md) · [Contributing](CONTRIBUTING.md)
 
-One Node server holds the game and decides everything: the state, the clock, the points and who may answer. The television's page
-and the phones' only show what it sends them over a WebSocket. It listens on two ports: the television's (8091), published to
-this machine only, runs the game and shows the family's photos; the phones' (8090) is the one the wifi can reach.
+## A night in two rounds
 
-The questions are rows of two CSV files, read at start: `content/general.csv`, in the repo, and `data/family.csv`, which is not.
-Every step of a game is saved in SQLite (`data/games.db`), so a restart goes on where it was.
+**First, everyone against everyone.** Scan, pick your name and answer before the time runs out. The podium decides who goes on.
 
-## Setup
+| The waiting room | The podium |
+| :---: | :---: |
+| <img src="docs/images/waiting-room.webp" alt="The waiting room on the TV: a QR, a code and the players who are in"> | <img src="docs/images/podium.webp" alt="The podium, with the three best players and everyone's points"> |
+
+**Then, the hot seat.** The three best climb a ladder of ten questions, one at a time, with three lifelines. One miss and it is over.
+The rest are the audience, and vote from their phones when asked for help.
+
+| The ladder | The winner |
+| :---: | :---: |
+| <img src="docs/images/ladder.webp" alt="A ladder question on the TV, with the audience's vote below the answers"> | <img src="docs/images/winner.webp" alt="The winner's name in lights, with the prize"> |
+
+You can also play either round on its own.
+
+## Every phone has a part
+
+<p align="center">
+  <img src="docs/images/phones.webp" alt="Four phones: picking a name, answering, voting to help a contestant, and hosting the game" width="100%">
+</p>
+
+One phone can be the **host**: it reads the questions, reveals the answers and runs the whole show with a swipe. With nobody to host,
+a [voice-over](docs/QUESTIONS.md#reviewing-and-adding-questions) can do it, once you have made its audio with `./scripts/run.sh voice`.
+
+## Make it about your family
+
+<img src="docs/images/photo-question.webp" alt="A question with a photo on the TV" width="440" align="right">
+
+It comes with 120 general questions, from the 60s to the 2010s. The best ones are yours: add questions with **photos, videos and
+songs**, and show the memory behind each answer.
+
+Your questions and photos live in a folder that git ignores, and are only ever served inside your home.
+
+[How to add your own questions →](docs/QUESTIONS.md)
+
+<br clear="both">
+
+## Quick start
+
+You need a PC with [Docker](https://docs.docker.com/get-docker/) and Bash, connected to the TV, and phones on the same wifi.
 
 ```bash
+git clone https://github.com/albertobaraza/family-quiz.git
+cd family-quiz
 bash scripts/setup.sh
+./scripts/run.sh prod
 ```
 
-Checks Docker, the one thing it needs, and installs the git hooks if [pre-commit](https://pre-commit.com) is there.
+1. The game opens at <http://localhost:8091>. Put it on the TV, in full screen (F).
+2. Optional: open «Anfitrión», at the top right, and scan its QR with the host's phone.
+3. Press «Crear la sala».
+4. Everyone scans the QR, and the show begins.
 
-## Run
+The first start needs internet, to build the image. After that, a game does not. If a phone cannot get in or the PC restarts in the middle of a
+game, see [If something goes wrong](docs/PLAYING.md#if-something-goes-wrong).
 
-```bash
-./scripts/run.sh prod     # the quiz, as it is played
-./scripts/run.sh          # the dev server: restarts when the server's code changes, and reloads open pages when public/ does
-```
+## Learn more
 
-It opens <http://localhost:8091>; the phones come in with the QR in the waiting room. Ctrl+C stops it.
-
-- **Host (anfitrión):** an app setting, not a game one. «Anfitrión» at the top right of the start screen shows the host's QR;
-  it hides by itself once that phone connects, and that phone stays the host for every game, even after a restart. Pair it in the
-  phone's usual browser, not a private tab, and do not join a game from it: that unpairs it (M shows a new QR). From that phone the host creates rooms and
-  runs the whole game, with everything the PC can do; the answers can be shown all at once or one by one, and after the time is up
-  the right one waits for the host. The same panel switches to the voice-over instead of a host. During a game, M shows the QR.
-- **Questions:** a game draws from one bank, the family's or the general one, for both rounds.
-- **Keys on the PC:** space next, U next answer, R the remaining answers or repeat a memory, P pause, X void the question,
-  V voice, 1/2/3 lifelines, N the contestant will not play, B sound on or off, F full screen. The controls hide until the mouse
-  moves.
-- **Ending a game halfway:** «Terminar partida», on the PC or the host's phone, tapped twice, takes everyone back to the menu. If
-  it was a mistake, «Recuperar la última partida» on the start screen brings it back, paused and with its points, until a new room
-  is created or the program restarts.
-- **A phone comes back and its name is taken** (another browser, a private tab, another phone): free the name, on the host's
-  phone under «Más» with two taps, or in the waiting room with Shift+click on the PC, and pick it again; the points stay.
-- **The program stops or the PC restarts:** run `./scripts/run.sh prod` again. The game goes on where it was, paused (P goes on),
-  and the phones come back by themselves.
-- **On the night:** the TV as the display and the sound output, and one tab of <http://localhost:8091> only: running `prod`
-  again opens another, so close the old one (or both speak), or run `NO_BROWSER=1 ./scripts/run.sh prod`. Leave the terminal
-  open; `review` and `dev` stop the game while they run.
-- **The phones do not load the page:** they must be on the same wifi, not a guest network. If the address under the QR is not this
-  machine's, say it: `LAN_IP=192.168.1.20 ./scripts/run.sh prod`.
-- **A port is taken:** set `PHONE_PORT` or `SCREEN_PORT` in `.env`.
-
-## The family's data
-
-All of it is in `data/`, which is in neither git nor the image. Restart after changing any of it.
-
-| File | What it is |
+| | |
 | --- | --- |
-| `family.csv` | The questions. Optional columns are described under «Questions with photos, videos and songs» below, plus `comentario` (said and shown with the answer) and `no_despues_de` (questions that give each other away) |
-| `people.json` | Who can be picked on the phones; `abuelo` marks the grandparents |
-| `family-photo.jpg` | Not shown since 1.1.0: the closing sentence keeps the winner's background |
-| `waiting-music.mp3` | Optional: a song that loops on the TV's start screen and in the waiting room while people wait (also `.m4a`, `.ogg`); the TV has a play and pause button for it, and B |
-| `pronunciation.json` | Optional: how the voice-over says the words of the family's questions, as `content/pronunciation.json` does for the general ones |
-| `general-notes.json` | The reviewers' notes on the general questions, written by the review page |
-| `media/` | Photos, songs and videos the questions name |
-| `voice/` | The voice-over, one file per text |
+| [Playing](docs/PLAYING.md) | The host, the keys, a night without surprises, and how it works inside |
+| [Questions](docs/QUESTIONS.md) | Your own questions, photos, songs and voice-over, and how to review them |
+| [Contributing](CONTRIBUTING.md) | The tests, the git hooks and the releases |
+| [Changelog](CHANGELOG.md) | What is new in each version |
 
-### Questions with photos, videos and songs
-
-Each question has one of three shapes, which it keeps from the reading to the result so nothing on the TV jumps: plain; with a
-photo or a video on the left (the question and its answers on the right); or with a song (a note above the question). Files
-go in `data/media/` and are only ever sent to the TV.
-
-| Column | What it does |
-| --- | --- |
-| `foto` | A photo shown with the question (jpg, png, webp, gif, avif) |
-| `zoom` | For a photo: `x y scale`, such as `40 30 2`. The photo starts zoomed in on that point (in % of its width and height) and zooms out to the whole photo when the right answer is shown. Add `poco a poco` to make it zoom out while the time runs (quick round only) |
-| `video` | A video shown with the question (mp4, webm, m4v, mov), played once when the question appears |
-| `cancion` | A song or sound played once when the question appears (mp3, m4a, ogg, wav, aac, opus) |
-| `recuerdo` | What is seen after the answer, full screen, before going on: photos and videos separated by `\|`, one after another |
-| `pie` | A caption for each `recuerdo`, separated the same way; a single one goes with all of them. The voice-over reads it on photos |
-
-A question whose photo, video or song is missing, is not of its kind, or has a `zoom` that cannot be read is not played, and
-the TV's start screen lists why. A missing `recuerdo` is just skipped. The host's phone says what each question carries, can
-repeat its video or song, and can pause a `recuerdo` video.
-
-## Development
-
-```bash
-./scripts/run.sh test     # a whole night with 20 simulated phones
-```
-
-### Reviewing and adding questions
-
-```bash
-./scripts/run.sh review
-```
-
-A plain page to read, correct, add and retire questions, with a filter by person or decade, that shows nothing of the game. Several
-people can review at once from their phones, with the QR of "Revisar con el móvil"; its key changes at every start. It saves
-straight to the CSV files: `estado` is `bien` once a question is reviewed and `fuera` when it is not to be played, and `nota` is for
-the reviewers (those on the general questions are kept in `data/general-notes.json`, out of the repo). A corrected question loses its audio until `./scripts/run.sh voice` makes it again.
-
-By hand, add rows to either CSV; the start says which rows are wrong and why. Then `./scripts/run.sh voice` makes their audio. A
-question with no audio is still shown, with a pause to read it. When a name sounds wrong, put how it is said in
-`content/pronunciation.json`, or in `data/pronunciation.json` if it is a word of the family's questions, and run `./scripts/run.sh voice --all`.
-
-[CONTRIBUTING.md](CONTRIBUTING.md) has the git hooks, the commit style and how a version is released.
+The people in the screenshots are invented.
 
 ## Licence
 

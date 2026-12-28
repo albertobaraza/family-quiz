@@ -43,7 +43,7 @@ const juego = new Juego({ bancos: { familiar: familiar.preguntas, general: gener
 // vuelve tras recargar o reiniciar. modo: cómo se llevan las partidas, con anfitrión ('persona') o solo con la voz en off ('voz').
 const nuevoCodigoAnf = () => randomBytes(12).toString('base64url');
 const anf = { codigo: nuevoCodigoAnf(), token: bd.ajuste('anfitrion.token'), modo: bd.ajuste('modo') === 'voz' ? 'voz' : 'persona' };
-// La canción que suena en el menú mientras se espera: un archivo de la familia en data/, si lo hay (README)
+// La canción que suena en el menú mientras se espera: un archivo de la familia en data/, si lo hay (docs/QUESTIONS.md)
 const musicaEspera = () => ['mp3', 'm4a', 'ogg', 'wav'].map(e => 'waiting-music.' + e).find(x => existsSync(path.join(PRIV, x)));
 const esAnf = w => w.rol === 'pres' && !!w.token && w.token === anf.token;
 const anfConectado = () => [...wss.clients].some(x => x.readyState === 1 && esAnf(x));

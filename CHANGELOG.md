@@ -30,7 +30,7 @@
   while the time runs, frozen by the pause. A video or song plays once when the question appears (after the voice reads it),
   and the host can repeat it. After the answer, one or more full-screen memories, photos or videos with captions, fade in one
   after another; a video can be paused, and with the voice-over each moves on by itself. Columns `foto`, `zoom`, `video`,
-  `cancion`, `recuerdo` and `pie` in the README.
+  `cancion`, `recuerdo` and `pie` in `docs/QUESTIONS.md`.
 - The TV keeps each photo or video as the same element while the screen is redrawn, so nothing flickers, reloads or restarts;
   it loads the next question's media under the transition and the transition waits for it (3 s at most); the background music
   and the «Sonido» switch apply to it.

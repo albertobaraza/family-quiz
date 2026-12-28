@@ -1,6 +1,6 @@
 # Contributing
 
-The [README](README.md) says how to play and [CLAUDE.md](CLAUDE.md) how the code is organised and which rules are not negotiable.
+[Playing](docs/PLAYING.md) says how to run a game and [CLAUDE.md](CLAUDE.md) how the code is organised and which rules are not negotiable.
 
 ## Setup
 
@@ -17,7 +17,8 @@ This repo is public. Questions, names, photos, songs and saved games of a real f
 nothing of them goes in the code, a test, a comment, a commit message or a pull request. Examples are invented.
 
 `scripts/check-family-data.py` holds it on every commit. It takes the names, questions, answers and file names from your own
-`data/` and looks for them in what you are committing. It is a net, not a proof: it does not see a fact told in other words. CI has
+`data/` and looks for them in what you are committing. It is a net, not a proof: it does not see a fact told in other words, nor what
+is in a picture: the screenshots in `docs/images/` are of a game with invented people, and without your `data/`. CI has
 no `data/`, so there it checks only the paths.
 
 ## Branches and commits

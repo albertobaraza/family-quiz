@@ -77,8 +77,8 @@ def main(args):
             if PRIVATE.search(path):
                 found.append(f'{path}: private, it never goes into git')
             elif MEDIA.search(path):
-                if not path.startswith('public/art/'):
-                    found.append(f'{path}: pictures, video and sound go only in public/art/, and never the family\'s')
+                if not path.startswith(('public/art/', 'docs/images/')):
+                    found.append(f'{path}: pictures, video and sound go only in public/art/ and docs/images/, and never the family\'s')
             else:
                 text = git('show', f':{path}').decode('utf8', 'ignore')
                 found += [f'{path}:{n}: {what}' for n, what in dict.fromkeys(problems(path, text, known, author))]

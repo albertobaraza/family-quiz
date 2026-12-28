@@ -19,7 +19,7 @@ chmod +x scripts/setup.sh scripts/run.sh
 if [ -f data/family.csv ]; then
     echo "  [ok] The family's questions are in data/"
 else
-    echo "  [!!] No data/family.csv: only the general questions can be played (README.md, \"The family's data\")." >&2
+    echo "  [!!] No data/family.csv: only the general questions can be played (docs/QUESTIONS.md)." >&2
 fi
 
 if ! git rev-parse --git-dir &> /dev/null; then
