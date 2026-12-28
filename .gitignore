@@ -22,8 +22,9 @@ node_modules/
 *credentials*.json
 service-account*.json
 
-# Claude Code: local settings
-.claude/
+# Claude Code: local settings. Only the skills are shared
+/.claude/*
+!/.claude/skills/
 
 # Editors and OS
 .vscode/

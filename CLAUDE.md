@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repo is
 
 A quiz for family nights at home: a Node server, plain HTML/CSS/JS pages with no build step, and SQLite, in containers, on the
-home wifi. It is not deployed anywhere. The interface, the questions and the code's identifiers are in Spanish; the docs and the
+home wifi. It is not deployed anywhere, and this repo is public. The interface, the questions and the code's identifiers are in Spanish; the docs and the
 scripts are in English.
 
 ## Setup
@@ -45,4 +45,5 @@ bash scripts/setup.sh
 
 - Every script in `scripts/` is in English and kebab-case, and every way of running the app is a mode of `scripts/run.sh`.
 - Version in `package.json` and the top entry of `CHANGELOG.md` match.
-- Never commit or push to `main`, and never add a `Co-Authored-By` trailer.
+- `scripts/check-family-data.py` looks for the family's data in every commit; it needs pre-commit installed (`CONTRIBUTING.md`).
+- Commits are one line, `<type>: <description>`. Never commit or push to `main`, and never add a `Co-Authored-By` trailer.

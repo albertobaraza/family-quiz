@@ -108,3 +108,9 @@ the reviewers (those on the general questions are kept in `data/general-notes.js
 By hand, add rows to either CSV; the start says which rows are wrong and why. Then `./scripts/run.sh voice` makes their audio. A
 question with no audio is still shown, with a pause to read it. When a name sounds wrong, put how it is said in
 `content/pronunciation.json`, or in `data/pronunciation.json` if it is a word of the family's questions, and run `./scripts/run.sh voice --all`.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the git hooks, the commit style and how a version is released.
+
+## Licence
+
+[MIT](LICENSE). The two fonts in `public/fonts/`, Bricolage Grotesque and Limelight, have their own, the SIL Open Font License, next to them.
