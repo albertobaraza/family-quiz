@@ -78,21 +78,24 @@ export class Juego {
     this.alCambiar(S);
   }
 
+  // En pausa, quien ha perdido la partida (cerró la pestaña, cambió de móvil) recupera su nombre y sus puntos sin que nadie se lo
+  // libere, si su móvil anterior ya no está conectado
+  recuperable(j) { return !!this.S.pausa && !j.conectado; }
   entrar({ persona, nombre }) {
     const S = this.S;
     let j;
     if (persona) {
       if (!this.personas.some(p => p.nombre === persona)) return { error: 'Ese nombre no está en la lista' };
       j = Object.values(S.jugadores).find(x => x.familia && x.nombre === persona);
-      if (j && !j.libre) return { error: `${persona} ya está dentro. Si eres tú, pide que liberen tu nombre` };
+      if (j && !j.libre && !this.recuperable(j)) return { error: `${persona} ya está dentro. Si eres tú, pide que liberen tu nombre` };
     } else {
       nombre = String(nombre || '').normalize('NFKC').replace(/[\p{Cc}\p{Cf}\p{Co}<>"'`&]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 16);
       if (!nombre) return { error: 'Escribe tu nombre' };
       const clave = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(), igual = x => clave(x) === clave(nombre); // sin tildes ni mayúsculas
-      j = Object.values(S.jugadores).find(x => !x.familia && x.libre && igual(x.nombre)); // un invitado liberado vuelve con sus puntos
+      j = Object.values(S.jugadores).find(x => !x.familia && (x.libre || this.recuperable(x)) && igual(x.nombre)); // un invitado liberado vuelve con sus puntos
       if (!j && (this.jugadores.some(x => igual(x.nombre)) || this.personas.some(p => igual(p.nombre)))) return { error: 'Ese nombre ya está en uso. Si eres tú, pide que liberen tu nombre' };
     }
-    if (this.jugadores.length >= MAX_JUGADORES) return { error: 'La sala está llena' };
+    if ((!j || j.libre) && this.jugadores.length >= MAX_JUGADORES) return { error: 'La sala está llena' };
     const nuevo = !j;
     if (j) { j.libre = false; j.token = randomUUID(); }
     else {

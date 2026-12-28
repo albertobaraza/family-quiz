@@ -5,6 +5,9 @@
 ### Added
 
 - The MIT licence, and next to the two fonts, theirs.
+- The pause screen on the TV shows the room's QR and who is offline. While paused, someone who closed the game on their phone
+  scans it and taps their own name to come back with their points, with nobody having to free it first. A name whose phone is
+  still connected stays taken.
 - Beside each QR on the TV, the host's and the players', a reminder that the phone must be on the same wifi as the PC.
 
 ### Changed

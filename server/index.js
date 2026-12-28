@@ -105,7 +105,12 @@ function vista(w) {
   if (!S) return esAnf(w) ? { rol: 'pres', fase: 'inicio', modo: anf.modo, bancos, recuperable } : { rol: 'fuera', sinPartida: true };
   if (esAnf(w)) return juego.vistaPres();
   if (w.rol === 'jugador' && S.jugadores[w.id]?.token === w.token && w.token) return juego.vistaJugador(w.id);
-  if (w.codigo === S.codigo) return { rol: 'entrada', personas: personas.map(p => ({ nombre: p.nombre, cogido: juego.jugadores.some(j => j.familia && j.nombre === p.nombre) })) };
+  // En pausa, los nombres de quien se ha quedado fuera se pueden volver a tocar (vuelve), también los de los invitados
+  if (w.codigo === S.codigo) {
+    const fuera = S.pausa ? Object.values(S.jugadores).filter(j => juego.recuperable(j)) : [], vuelve = (n, familia) => fuera.some(j => j.familia === familia && j.nombre === n);
+    return { rol: 'entrada', personas: personas.map(p => ({ nombre: p.nombre, vuelve: vuelve(p.nombre, true), cogido: !vuelve(p.nombre, true) && juego.jugadores.some(j => j.familia && j.nombre === p.nombre) })),
+      invitados: fuera.filter(j => !j.familia).map(j => j.nombre) };
+  }
   return { rol: 'fuera' };
 }
 // El anfitrión entra o sale: con partida, la partida lo sabe; sin ella, la tele y su móvil se enteran igual

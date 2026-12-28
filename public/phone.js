@@ -97,7 +97,7 @@ const TITULO = { presenta: 'persona', finTurno: 'estrella', empate: 'personas', 
 const recuerdoTxt = () => { const r = v.rec; return !r ? 'Recuerdo' : (r.video ? 'Vídeo' : 'Foto') + (r.n > 1 ? ` ${r.i + 1} de ${r.n}` : ''); };
 function anfitrion() {
   const q = v.q;
-  if (v.pausa) return `${emblema('pausa')}<p class="titulo big">Pausa</p>`;
+  if (v.pausa) return `${emblema('pausa')}<p class="titulo big">Pausa</p>${nota('movil', 'Quien haya cerrado el juego puede volver con el QR de la tele')}`;
   if (v.fase === 'sala') {
     const mil = v.parte === 'millonario';
     return `<p class="titulo big">${ico('personas')}${v.gente.length}</p>${mil
@@ -230,7 +230,7 @@ function pinta() {
   else if (v.rol === 'pres') { c = `${ANFITRION}${v.q && !v.q.desempate ? `<span class="pill" title="Pregunta ${v.q.n} de ${v.q.total}">${v.q.n}<small>/${v.q.total}</small></span>` : ''}`; m = enJuego() ? `<div class="contenido">${anfitrion()}</div>${gestos()}` : anfitrion(); p = pieAnfitrion(); }
   else if (v.rol === 'entrada') {
     m = invitado ? `<p class="titulo big">¿Cómo te llamas?</p><input id="nombre" maxlength="16" autocomplete="off" aria-label="Tu nombre"><button class="oro" data-hacer="nombre">${ico('siguiente')}Entrar</button><button class="suave" data-hacer="lista">${ico('atras')}Volver a la lista</button>`
-      : `<p class="titulo big">¿Quién eres?</p><div class="nombres">${v.personas.map(x => `<button data-persona="${esc(x.nombre)}" ${x.cogido ? 'disabled' : ''}>${x.cogido ? ico('movil') : ''}${esc(x.nombre)}</button>`).join('')}</div>${v.personas.some(x => x.cogido) ? '<p class="sub chico">¿Tu nombre está ocupado? Pide al anfitrión que lo libere</p>' : ''}<button class="suave" data-hacer="invitado">${ico('persona')}No estoy en la lista</button>`;
+      : `<p class="titulo big">¿Quién eres?</p>${v.invitados.length || v.personas.some(x => x.vuelve) ? nota('deshacer', 'Si ya jugabas, toca tu nombre: vuelves con tus puntos') : ''}<div class="nombres">${v.invitados.map(n => `<button class="vuelve" data-vuelve="${esc(n)}">${esc(n)}</button>`).join('')}${v.personas.map(x => `<button class="${x.vuelve ? 'vuelve' : ''}" data-persona="${esc(x.nombre)}" ${x.cogido ? 'disabled' : ''}>${x.cogido ? ico('movil') : ''}${esc(x.nombre)}</button>`).join('')}</div>${v.personas.some(x => x.cogido) ? '<p class="sub chico">¿Tu nombre está ocupado? Pide una pausa, o que el anfitrión lo libere</p>' : ''}<button class="suave" data-hacer="invitado">${ico('persona')}No estoy en la lista</button>`;
   } else if (v.rol === 'fuera') m = v.sinPartida ? `${emblema('espera')}<p class="titulo big">Aún no hay partida</p>${nota('tele', 'Cuando la tele muestre el código, escríbelo aquí')}`
     : `<p class="titulo big">Family Quiz</p>${nota('tele', 'Escribe el código de la tele')}<input id="codigo" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Código"><button class="oro" data-hacer="codigo">${ico('siguiente')}Entrar</button>`;
   pon(cab, c); pon(cuerpo, m); cambia(); reloj();
@@ -255,6 +255,7 @@ document.addEventListener('click', e => {
   if ('pantalla' in d) (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => avisar('Este móvil no deja poner la pantalla completa'));
   else if (d.hacer) acciones[d.hacer]();
   else if (d.persona) manda({ t: 'entrar', persona: d.persona });
+  else if (d.vuelve) manda({ t: 'entrar', nombre: d.vuelve });
   else if ('salir' in d) manda({ t: 'salir' });
   else if (d.np) { np[d.np] = d.val; pinta(); }
   else if (d.marca !== undefined) manda({ t: 'orden', a: 'marcar', op: +d.marca });

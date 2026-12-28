@@ -258,6 +258,10 @@ const mismaWifi = () => `<p class="wifi">${ico('wifi')} Con el móvil en la mism
 const gente = () => `<div class="gente">${v.gente.map(g => `<button data-gente="${g.id}" class="${g.conectado ? '' : 'no'} ${g.elegido ? 'si' : ''}"${A('persona:' + g.id)}><i class="punto ${g.conectado ? 'si' : ''}"></i>${esc(g.nombre)}${g.elegido ? ico('estrella') : ''}</button>`).join('')}</div>`;
 const sala = () => `<div class="sala"${A('sala')}><img src="/qr?c=${v.codigo}&w=${encodeURIComponent(v.web)}" alt="Código QR para entrar"><div class="opc"><h1 class="titulo grande">Escanea y entra</h1><p>o escribe <b>${esc(v.web.replace('http://', ''))}</b> y este código</p><div class="codigo">${v.codigo}</div>${mismaWifi()}
   <p class="cuantos">${v.gente.length ? `${ico('personas')} <b>${v.gente.length}</b>` : `${ico('espera')} Esperando a la familia`}</p>${gente()}${v.parte === 'millonario' ? `<p class="pista">${ico('estrella')} Pulsa un nombre para que concurse</p>` : ''}${v.modo === 'persona' && !v.anf.conectado ? `<button class="pista" data-orden="pres">${ico('movil')} Anfitrión <kbd>M</kbd></button>` : ''}</div></div>`;
+// En pausa: el QR de la sala, para quien ha cerrado el juego en su móvil, y quién falta
+const volver = () => { const faltan = v.gente.filter(g => !g.conectado); return `<div class="volver"><img src="/qr?c=${v.codigo}&w=${encodeURIComponent(v.web)}" alt="Código QR para volver a entrar"><div><h2>¿Se te ha cerrado el juego?</h2>
+  <p>Escanea y toca tu nombre: vuelves con tus puntos</p><p class="dir">o escribe <b>${esc(v.web.replace('http://', ''))}</b> y el código <b>${v.codigo}</b></p>${mismaWifi()}
+  ${faltan.length ? `<div class="faltan"><span>Sin conexión</span>${faltan.slice(0, 8).map(g => `<b>${esc(g.nombre)}</b>`).join('')}${faltan.length > 8 ? `<span>y ${faltan.length - 8} más</span>` : ''}</div>` : ''}</div></div>`; };
 function opciones() {
   const q = v.q, escalera = v.parte === 'millonario' && !q.desempate;
   // Los cuatro huecos están desde el principio, apagados: la pregunta no salta cuando llegan las respuestas, y cada una se
@@ -421,7 +425,7 @@ function pinta() {
   const chica = v.fase !== 'inicio' && !v.pausa && !navigator.userActivation?.hasBeenActive;
   if (chica) c = `<button class="oro" data-orden="seguir">${ico('play')} Continuar la partida</button>`;
   else if (verPres) c = `<h1 class="titulo grande">${ico('movil')} Anfitrión</h1><img src="/qr?pres&c=${v.anf.codigo}&w=${encodeURIComponent(v.web)}" alt="Código QR del anfitrión"><p class="estado"><i class="punto ${v.anf.conectado ? 'si' : ''}"></i>${v.anf.conectado ? 'Conectado' : 'Solo quien lleve la partida'}</p>${mismaWifi()}<button class="oro" data-orden="pres">${ico('x')} Ocultar <kbd>M</kbd></button>`;
-  else if (v.pausa) c = `<h1 class="titulo enorme">${ico('pausa')} Pausa</h1><button class="oro" data-orden="pausar">${ico('play')} Continuar <kbd>P</kbd></button>`;
+  else if (v.pausa) c = `<h1 class="titulo enorme">${ico('pausa')} Pausa</h1><button class="oro" data-orden="pausar">${ico('play')} Continuar <kbd>P</kbd></button>${volver()}`;
   pon(tapa, c); tapa.hidden = !c; tapa.classList.toggle('chica', chica);
 }
 // Reduce la letra lo justo para que todo quepa en la pantalla

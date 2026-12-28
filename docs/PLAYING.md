@@ -32,7 +32,9 @@ Se abre <http://localhost:8091>; los móviles entran con el QR de la sala de esp
 
 ## Si algo falla
 
-- **Un móvil vuelve y su nombre está ocupado** (otro navegador, una pestaña privada, otro móvil): libera el nombre, en el móvil del
+- **Alguien ha cerrado el juego en su móvil:** pon la pausa (P). La tele enseña el QR y quién está sin conexión; al escanearlo, toca su
+  nombre y vuelve con sus puntos.
+- **Un móvil vuelve y su nombre está ocupado** porque el anterior sigue conectado (otro navegador, una pestaña privada, otro móvil): libera el nombre, en el móvil del
   anfitrión, en «Más», con dos toques, o en la sala de espera del PC con Mayús+clic, y vuelve a elegirlo; los puntos se conservan.
 - **El programa se para o el PC se reinicia:** ejecuta otra vez `./scripts/run.sh prod`. La partida sigue donde estaba, en pausa (con P
   continúa), y los móviles vuelven solos.

@@ -203,6 +203,13 @@ try {
   for (let i = 0; i < 2; i++) { n(3); J.orden('marcar', { op: (J.correcta() + 1) % 4 }); n(4); }
   assert.equal(J.S.m.i, 2); J.orden('sustituir'); assert.notEqual(J.S.fase, 'finTurno'); assert.ok(['empate', 'final'].includes(J.S.fase)); clearTimeout(J.timer);
   ok('Sin nadie para el Millonario, la noche acaba; volver no cierra la pregunta; la voz en off sigue mandando con el anfitrión conectado');
+  // En pausa, quien ha perdido la partida recupera su nombre y sus puntos desde otra pestaña; sin pausa, o con su móvil aún conectado, no
+  J.crear({ formato: 'kahoot', bancoK: 'general', modo: 'persona' }); const [p1, p2b] = ['Ana', 'Luis'].map(nombre => J.entrar({ nombre }).jugador); n(3); p1.puntos = 3000;
+  const viejo = p1.token; J.conexion(p1.id, false); assert.ok(J.entrar({ nombre: 'Ana' }).error, 'sin pausa se quita un nombre');
+  J.orden('pausar'); assert.ok(J.S.pausa); assert.ok(J.entrar({ nombre: 'Luis' }).error, 'se quita el nombre a un móvil conectado');
+  const otra = J.entrar({ nombre: 'ana' }).jugador; assert.equal(otra?.id, p1.id, 'no vuelve como la misma jugadora'); assert.equal(otra.puntos, 3000); assert.notEqual(otra.token, viejo, 'la pestaña perdida sigue valiendo');
+  assert.equal(J.jugadores.length, 2); assert.ok(J.S.pausa, 'volver quita la pausa'); J.avanzar(); J.accion(otra.id, 'responder', { op: 0, q: J.S.q.id }); assert.ok(J.S.q.resp[p1.id], 'quien vuelve no puede responder'); clearTimeout(J.timer); assert.ok(p2b.conectado);
+  ok('En pausa, quien cerró el juego vuelve con su nombre y sus puntos; nadie le quita el nombre a un móvil conectado');
   // Vota el público que estaba al abrir la votación; quien ayuda vota con el mismo toque, una sola vez
   J.crear({ formato: 'millonario', bancoM: 'general', modo: 'persona' }); const [c1, h1, e1] = ['Ana', 'Luis', 'Eva'].map(nombre => J.entrar({ nombre }).jugador); J.orden('elegir', { id: c1.id }); n(4);
   assert.equal(J.S.fase, 'abierta'); J.orden('comodin', { cual: 'ayuda' }); J.accion(c1.id, 'ayudante', { id: h1.id }); J.orden('comodin', { cual: 'publico' }); const qv = J.S.q.id;

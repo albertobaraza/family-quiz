@@ -210,6 +210,10 @@ button:disabled { cursor: default; opacity: .45; }
 .tapa img { width: 40vh; border-radius: 16px; }
 /* Tras recargar, el aviso para seguir es solo un botón en una esquina, sin marco alrededor: la partida se sigue viendo detrás. Un
    halo dorado se enciende y se apaga despacio a su alrededor para que se vea desde el sofá */
+/* En pausa, cómo volver a entrar: el QR a la izquierda y lo que hay que hacer a su lado */
+.volver { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2em; align-items: center; text-align: left; max-width: min(88vw, 39em); margin-top: 2vh; padding: 1.3em 1.6em; background: var(--panel); border: 2px solid var(--linea); border-radius: 22px; font-size: .8em; }
+.volver img { width: 27vh; } .volver h2 { margin: 0 0 .3em; font-size: 1.35em; } .volver p { margin: 0 0 .5em; } .volver .dir { color: var(--tenue); } .volver .dir b { color: var(--nieve); } .tapa .volver .wifi { justify-content: flex-start; }
+.faltan { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; margin-top: .8em; } .faltan span { color: var(--tenue); margin-right: .3em; } .faltan b { padding: .15em .8em; border: 2px solid var(--oro); border-radius: 99px; color: var(--oro-claro); }
 .tapa.chica { inset: auto 3.2vh 3.2vh auto; background: none; display: block; padding: 0; font-size: .85em; }
 .tapa.chica .oro { display: flex; align-items: center; gap: .55em; padding: .65em 1.5em .65em 1.2em; border-radius: 999px; box-shadow: 0 .5em 1.6em #0009, 0 0 0 .18em #ffe3a040; animation: halo 2.4s ease-in-out infinite; }
 .tapa.chica .oro .ico { width: 1em; height: 1em; }
@@ -308,7 +312,7 @@ button:disabled { cursor: default; opacity: .45; }
 .movil .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; }
 .movil .fila button, .movil .rejilla button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; margin: 0; padding: 8px 6px; background: var(--panel); border: 2px solid var(--linea); border-radius: 14px; font-size: 15px; font-weight: 650; line-height: 1.15; text-align: center; }
 .movil .fila button .ico, .movil .rejilla button .ico { width: 24px; height: 24px; }
-.movil .fila button.si, .movil .rejilla button.si, .movil .nombres button.si { border-color: var(--oro); color: var(--oro-claro); background: #f2c14e1f; }
+.movil .fila button.si, .movil .rejilla button.si, .movil .nombres button.si, .movil .nombres button.vuelve { border-color: var(--oro); color: var(--oro-claro); background: #f2c14e1f; }
 .movil .fila small { color: var(--tenue); font-weight: 500; }
 .movil footer { display: flex; flex-direction: column; gap: 12px; }
 /* El anfitrión: pegado arriba, sin hueco vacío encima; la pausa, un cuadrado al lado del botón principal */
