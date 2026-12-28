@@ -22,3 +22,8 @@ updates:
     directories: ["/", "/docker"]
     multi-ecosystem-group: weekly
     patterns: ["*"]
+    # The voice image stays on its Python: sherpa-onnx 1.13.8 has no wheel for 3.15, and CI does not build that image, so it would
+    # not notice. Raise it by hand, and run ./scripts/run.sh voice --all.
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
