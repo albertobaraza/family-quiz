@@ -1,49 +1,50 @@
-# Playing
+# Guía de juego
 
-How to run a game night, and what to do when something goes wrong. The [README](../README.md) has the quick start.
+Cómo llevar una noche de concurso y qué hacer cuando algo falla. Para empezar deprisa, mira el [README](../README.md).
 
-## Start
+## Arrancar
 
 ```bash
-./scripts/run.sh prod     # the quiz, as it is played
-./scripts/run.sh          # the dev server: restarts when the server's code changes, and reloads open pages when public/ does
+./scripts/run.sh prod     # el concurso, tal como se juega
+./scripts/run.sh          # el servidor de desarrollo: se reinicia al cambiar su código y recarga las páginas al cambiar public/
 ```
 
-It opens <http://localhost:8091>; the phones come in with the QR in the waiting room. Ctrl+C stops it.
+Se abre <http://localhost:8091>; los móviles entran con el QR de la sala de espera. Ctrl+C lo para.
 
-## During the game
+## Durante la partida
 
-- **Host (anfitrión):** an app setting, not a game one. «Anfitrión» at the top right of the start screen shows the host's QR;
-  it hides by itself once that phone connects, and that phone stays the host for every game, even after a restart. Pair it in the
-  phone's usual browser, not a private tab, and do not join a game from it: that unpairs it (M shows a new QR). From that phone the host creates rooms and
-  runs the whole game, with everything the PC can do; the answers can be shown all at once or one by one, and after the time is up
-  the right one waits for the host. The same panel switches to the voice-over instead of a host. During a game, M shows the QR.
-- **Questions:** a game draws from one bank, the family's or the general one, for both rounds.
-- **Keys on the PC:** space next, U next answer, R the remaining answers or repeat a memory, P pause, X void the question,
-  V voice, 1/2/3 lifelines, N the contestant will not play, B sound on or off, F full screen. The controls hide until the mouse
-  moves.
-- **Ending a game halfway:** «Terminar partida», on the PC or the host's phone, tapped twice, takes everyone back to the menu. If
-  it was a mistake, «Recuperar la última partida» on the start screen brings it back, paused and with its points, until a new room
-  is created or the program restarts.
-- **On the night:** the TV as the display and the sound output, and one tab of <http://localhost:8091> only: running `prod`
-  again opens another, so close the old one (or both speak), or run `NO_BROWSER=1 ./scripts/run.sh prod`. Leave the terminal
-  open; `review` and `dev` stop the game while they run.
+- **Anfitrión:** es un ajuste de la aplicación, no de la partida. «Anfitrión», arriba a la derecha en la pantalla de inicio, enseña
+  su QR; se esconde solo cuando ese móvil se conecta, y ese móvil sigue siendo el anfitrión en todas las partidas, incluso después
+  de reiniciar. Conéctalo desde el navegador de siempre, no desde una pestaña privada, y no entres con él a jugar: dejaría de ser
+  el anfitrión (con M sale un QR nuevo). Desde ese móvil se crean las salas y se lleva toda la partida, con todo lo que puede hacer
+  el PC; las respuestas se pueden enseñar todas a la vez o de una en una, y al acabar el tiempo la buena espera al anfitrión. En el
+  mismo panel se puede elegir la voz en off en lugar de un anfitrión. Durante la partida, M enseña el QR.
+- **Preguntas:** cada partida usa un solo banco, el de la familia o el general, en las dos rondas.
+- **Teclas en el PC:** espacio, siguiente; U, otra respuesta; R, el resto de las respuestas o repetir un recuerdo; P, pausa; X, anular
+  la pregunta; V, voz; 1/2/3, comodines; N, el concursante no va a jugar; B, sonido; F, pantalla completa. Los controles se esconden
+  hasta que se mueve el ratón.
+- **Terminar una partida a medias:** «Terminar partida», en el PC o en el móvil del anfitrión, pulsado dos veces, lleva a todos al
+  menú. Si ha sido un error, «Recuperar la última partida», en la pantalla de inicio, la devuelve en pausa y con sus puntos,
+  mientras no se cree otra sala ni se reinicie el programa.
+- **La noche del concurso:** la tele como pantalla y como salida de sonido, y una sola pestaña de <http://localhost:8091>. Volver a
+  ejecutar `prod` abre otra: cierra la antigua (si no, hablan las dos) o ejecuta `NO_BROWSER=1 ./scripts/run.sh prod`. Deja el
+  terminal abierto; `review` y `dev` paran la partida mientras funcionan.
 
-## If something goes wrong
+## Si algo falla
 
-- **A phone comes back and its name is taken** (another browser, a private tab, another phone): free the name, on the host's
-  phone under «Más» with two taps, or in the waiting room with Shift+click on the PC, and pick it again; the points stay.
-- **The program stops or the PC restarts:** run `./scripts/run.sh prod` again. The game goes on where it was, paused (P goes on),
-  and the phones come back by themselves.
-- **The phones do not load the page:** they must be on the same wifi, not a guest network. If the address under the QR is not this
-  machine's, say it: `LAN_IP=192.168.1.20 ./scripts/run.sh prod`.
-- **A port is taken:** set `PHONE_PORT` or `SCREEN_PORT` in `.env`.
+- **Un móvil vuelve y su nombre está ocupado** (otro navegador, una pestaña privada, otro móvil): libera el nombre, en el móvil del
+  anfitrión, en «Más», con dos toques, o en la sala de espera del PC con Mayús+clic, y vuelve a elegirlo; los puntos se conservan.
+- **El programa se para o el PC se reinicia:** ejecuta otra vez `./scripts/run.sh prod`. La partida sigue donde estaba, en pausa (con P
+  continúa), y los móviles vuelven solos.
+- **Los móviles no cargan la página:** tienen que estar en la misma wifi, no en una red de invitados. Si la dirección que sale junto al
+  QR no es la de este PC, indícala: `LAN_IP=192.168.1.20 ./scripts/run.sh prod`.
+- **Un puerto está ocupado:** pon `PHONE_PORT` o `SCREEN_PORT` en `.env`.
 
-## How it works
+## Cómo funciona
 
-One Node server holds the game and decides everything: the state, the clock, the points and who may answer. The television's page
-and the phones' only show what it sends them over a WebSocket. It listens on two ports: the television's (8091), published to
-this machine only, runs the game and shows the family's photos; the phones' (8090) is the one the wifi can reach.
+Un solo servidor de Node lleva la partida y lo decide todo: el estado, el reloj, los puntos y quién puede responder. La página de la
+tele y las de los móviles solo muestran lo que les envía por un WebSocket. Escucha en dos puertos: el de la tele (8091), accesible
+solo desde este PC, lleva la partida y enseña las fotos de la familia; el de los móviles (8090) es el único al que llega la wifi.
 
-The questions are rows of two CSV files, read at start: `content/general.csv`, in the repo, and `data/family.csv`, which is not.
-Every step of a game is saved in SQLite (`data/games.db`), so a restart goes on where it was.
+Las preguntas son filas de dos archivos CSV, que se leen al arrancar: `content/general.csv`, que está en el repo, y
+`data/family.csv`, que no. Cada paso de la partida se guarda en SQLite (`data/games.db`), así que tras un reinicio sigue donde estaba.

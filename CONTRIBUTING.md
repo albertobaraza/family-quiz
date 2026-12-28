@@ -1,6 +1,6 @@
 # Contributing
 
-[Playing](docs/PLAYING.md) says how to run a game and [CLAUDE.md](CLAUDE.md) how the code is organised and which rules are not negotiable.
+[docs/PLAYING.md](docs/PLAYING.md), in Spanish, says how to run a game and [CLAUDE.md](CLAUDE.md) how the code is organised and which rules are not negotiable.
 
 ## Setup
 

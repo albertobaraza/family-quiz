@@ -38,7 +38,7 @@ También se puede jugar solo una de las dos rondas.
 </p>
 
 Un móvil puede ser el del **anfitrión**: lee las preguntas, descubre las respuestas y lleva todo el concurso deslizando el dedo. Si
-nadie quiere presentar, puede hacerlo una [voz en off](docs/QUESTIONS.md#reviewing-and-adding-questions), después de crear sus audios con `./scripts/run.sh voice`.
+nadie quiere presentar, puede hacerlo una [voz en off](docs/QUESTIONS.md#la-voz-en-off), después de crear sus audios con `./scripts/run.sh voice`.
 
 ## Hazlo de tu familia
 
@@ -70,18 +70,16 @@ bash scripts/setup.sh
 4. Todos escanean el QR y empieza el concurso.
 
 La primera vez hace falta internet, para preparar la imagen de Docker. Después, para jugar, ya no. Si un móvil no entra o el PC se
-reinicia a mitad de la partida, mira [qué hacer si algo falla](docs/PLAYING.md#if-something-goes-wrong).
+reinicia a mitad de la partida, mira [qué hacer si algo falla](docs/PLAYING.md#si-algo-falla).
 
 ## Más información
 
-Estas guías están en inglés.
-
 | Guía | Qué cuenta |
 | --- | --- |
-| [Playing](docs/PLAYING.md) | El anfitrión, las teclas, una noche sin sorpresas y cómo funciona por dentro |
-| [Questions](docs/QUESTIONS.md) | Tus preguntas, fotos, canciones y voz en off, y cómo revisarlas |
-| [Contributing](CONTRIBUTING.md) | Las pruebas, los hooks de git y las versiones |
-| [Changelog](CHANGELOG.md) | Las novedades de cada versión |
+| [Guía de juego](docs/PLAYING.md) | El anfitrión, las teclas, una noche sin sorpresas y cómo funciona por dentro |
+| [Preguntas](docs/QUESTIONS.md) | Tus preguntas, fotos, canciones y voz en off, y cómo revisarlas |
+| [Contribuir](CONTRIBUTING.md) | Las pruebas, los hooks de git y las versiones (en inglés) |
+| [Novedades](CHANGELOG.md) | Lo que cambia en cada versión (en inglés) |
 
 Las personas de las capturas son inventadas.
 
