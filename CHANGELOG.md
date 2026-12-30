@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.2] - 2026-12-30
+
+### Added
+
+- An icon for the project, `docs/images/icon.webp`, named in `package.json` for the pages that list it. The game itself is unchanged.
+
 ## [1.1.1] - 2026-12-28
 
 ### Added
